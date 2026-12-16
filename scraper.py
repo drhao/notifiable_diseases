@@ -9,7 +9,7 @@ import logging
 
 from pdf_fetcher import fetch_disease_links, get_actual_pdf_url, download_and_extract_pdf
 from data_parser import build_record
-from cdc_common import write_csv, setup_logging
+from cdc_common import write_csv, write_json, setup_logging
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +25,35 @@ def _keep_previous(results, record, old_disease):
         record['issues'].append("kept previous record")
         return True
     return False
+
+CORE_SECTIONS = ["臨床條件", "檢驗條件", "流行病學條件", "通報定義", "疾病分類"]
+
+
+def _has_core(record):
+    """True if at least one core section of a record has text."""
+    return any((record.get(k) or "").strip() for k in CORE_SECTIONS)
+
+
+def parse_collapsed(old_record, new_fields):
+    """
+    True when a re-parse would replace a record that had content with one that
+    has none -- e.g. the PDF was re-issued as a scan (no text layer) or with a
+    layout the parser no longer recognises. The caller keeps the old record
+    instead of overwriting good data with blanks.
+    """
+    return bool(old_record) and _has_core(old_record) and not _has_core(new_fields)
+
+
+def summarise_run(status_records, results):
+    """
+    Names that need a human: `failed` could not be fetched/parsed this run,
+    `missing` are listed by CDC but have no record in the dataset at all (the
+    silent gap a kept-previous record can't cover).
+    """
+    present = {r.get("name") for r in results}
+    failed = [r["name"] for r in status_records if r["status"] != "Success"]
+    return {"failed": failed, "missing": [n for n in failed if n not in present]}
+
 
 def diff_texts(old_text, new_text):
     # The text comes from PDFs (untrusted) and is rendered via innerHTML in the
@@ -58,6 +87,10 @@ def main():
         existing_data = {}
 
     links = fetch_disease_links()
+    if not links:
+        # Listing page unreachable/changed: writing now would wipe the dataset.
+        logger.error("No disease links found; leaving existing data untouched.")
+        raise SystemExit(1)
     # Filter out confidential AIDS case report – it should not be parsed into case definitions
     links = [d for d in links if "後天免疫缺乏症候群（AIDS）個案報告單" not in d.get('name', '')]
     logger.info("Filtered out confidential entries, remaining %d links.", len(links))
@@ -123,6 +156,13 @@ def main():
         disease['content'] = content
         disease['pdf_path'] = pdf_path
         structured_fields = build_record(content)  # sections + case defs + english_name
+        if parse_collapsed(old_disease, structured_fields):
+            # Keep the old pdf_hash too, so this is retried (and reported) every run.
+            logger.warning("New document for %s parsed empty; keeping previous record.", disease['name'])
+            record['issues'].append("Parsed Empty")
+            _keep_previous(results, record, old_disease)
+            status_records.append(record)
+            continue
         disease.update(structured_fields)
         
         # Compute diffs if updated
@@ -136,7 +176,7 @@ def main():
         results.append(disease)
         
         record['status'] = 'Success'
-        for k in ["臨床條件", "檢驗條件", "流行病學條件", "通報定義", "疾病分類"]:
+        for k in CORE_SECTIONS:
             val = disease.get(k)
             if not val or not val.strip():
                  record['issues'].append(f"Missing {k}")
@@ -144,13 +184,8 @@ def main():
         status_records.append(record)
         
         time.sleep(0.5)
-        
-        if (i+1) % 10 == 0:
-             with open("diseases.json", "w", encoding="utf-8") as f:
-                json.dump(results, f, ensure_ascii=False, indent=2)
 
-    with open("diseases.json", "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
+    write_json("diseases.json", results)
     
     cols = ["name", "url", "source_category", "pdf_path", "臨床條件", "檢驗條件", "流行病學條件", "通報定義", "疾病分類", "檢體採檢送驗事項"]
     write_csv("diseases.csv", results, columns=cols)
@@ -159,8 +194,10 @@ def main():
     # Save metadata with timestamp
     from datetime import datetime
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open("metadata.json", "w", encoding="utf-8") as f:
-        json.dump({"last_updated": now_str}, f)
+    metadata = {"last_updated": now_str, **summarise_run(status_records, results)}
+    write_json("metadata.json", metadata, indent=None)
+    for name in metadata["missing"]:
+        logger.error("%s is listed by CDC but has no record in diseases.json.", name)
 
     # Generate Status Report
     generate_report(status_records, len(links), now_str, updated_diseases)

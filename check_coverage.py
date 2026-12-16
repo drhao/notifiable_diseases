@@ -103,6 +103,23 @@ def _prev_count(path):
     return None
 
 
+def gap_messages(metadata):
+    """
+    Per-disease problems recorded by scraper.py in metadata.json, as
+    (level, message) pairs. These never fail the run -- one broken disease must
+    not block everyone else's update -- but they are surfaced as annotations,
+    and the workflow opens a `data-gap` issue for `missing` ones, because the
+    aggregate thresholds above cannot see a single disease silently absent.
+    """
+    metadata = metadata if isinstance(metadata, dict) else {}
+    missing = list(metadata.get("missing") or [])
+    messages = [("error", f"{name}: listed by CDC but has no record in diseases.json")
+                for name in missing]
+    messages += [("warning", f"{name}: fetch/parse failed this run; previous record kept")
+                 for name in metadata.get("failed") or [] if name not in missing]
+    return messages
+
+
 def _annotate(level, msg):
     # GitHub Actions workflow-command protocol (stdout), surfaced in the run UI.
     if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -125,6 +142,10 @@ def main():
                         min_rate, max_shrink)
     problems += evaluate("disease manuals", manuals, _prev_count("disease_manuals.json"),
                          min_rate, max_shrink)
+
+    for level, msg in gap_messages(_load("metadata.json")):
+        logger.log(logging.ERROR if level == "error" else logging.WARNING, msg)
+        _annotate(level, msg)
 
     if problems:
         for p in problems:

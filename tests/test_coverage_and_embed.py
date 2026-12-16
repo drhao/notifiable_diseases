@@ -68,3 +68,16 @@ def test_embed_json_escapes_ampersand_and_line_separators():
     assert chr(0x2028) not in out and chr(0x2029) not in out
     assert "\\u0026" in out and "\\u2028" in out and "\\u2029" in out
     assert json.loads(out) == payload
+
+
+# --- per-disease gaps (metadata.json written by scraper.py) -----------------
+
+def test_gap_messages():
+    from check_coverage import gap_messages
+    meta = {"last_updated": "x", "failed": ["鼠疫", "流行性斑疹傷寒"], "missing": ["流行性斑疹傷寒"]}
+    assert gap_messages(meta) == [
+        ("error", "流行性斑疹傷寒: listed by CDC but has no record in diseases.json"),
+        ("warning", "鼠疫: fetch/parse failed this run; previous record kept"),
+    ]
+    assert gap_messages({"last_updated": "x"}) == []     # metadata from before this field
+    assert gap_messages([]) == []                         # _load() fallback on a missing file
