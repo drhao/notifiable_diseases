@@ -103,7 +103,7 @@ verbatim. Consequence below in §6.
 
 | File | Role | Pure/testable? |
 |---|---|---|
-| `cdc_common.py` | shared HTTP session, `download_pdf`, `write_csv`, `setup_logging` | mixed |
+| `cdc_common.py` | shared HTTP session, `download_pdf` (PDF **or .docx**), `extract_docx_text`, atomic `write_json`, `write_csv`, `setup_logging` | mixed |
 | `pdf_fetcher.py` | discover disease links + resolve/download PDFs (case defs) | network |
 | `scraper.py` | **daily entry** for case definitions; `diff_texts()`; status report | orchestration |
 | `data_parser.py` | all case-definition text parsing + `clean_section_text` | **pure** |
@@ -113,7 +113,7 @@ verbatim. Consequence below in §6.
 | `build_feed.py` | RSS 2.0 feed | pure core (`build_feed`) |
 | `build_api.py` | static JSON API | pure core (`build_api_payloads`) |
 | `check_coverage.py` | CI coverage gate | pure core (`dataset_stats`,`evaluate`) |
-| `tests/` | 85 offline tests; `conftest.py` puts repo root on `sys.path` | — |
+| `tests/` | offline tests; `conftest.py` puts repo root on `sys.path` | — |
 
 ---
 
@@ -150,8 +150,26 @@ verbatim. Consequence below in §6.
 - **Flexbox + wide tables:** a wide table inside a `display:flex` column overflows the whole page
   unless the flex item has `min-width: 0`. That single rule (plus `body{overflow-x:hidden}`) is
   what fixed mobile "爆版".
-- **`diseases.json` is overwritten with only successfully-processed records each run** (see §8,
-  known issue): a disease that fails download is dropped from the file for that run.
+- **Not every "PDF" is a PDF.** A few definitions are published as `.docx` and the listing link
+  downloads the file directly (no HTML viewer page). `cdc_common.sniff_document_kind()` decides by
+  magic bytes — both kinds arrive as `application/octet-stream`. 流行性斑疹傷寒 failed silently for
+  8 months because of this. New formats (`.odt`, `.doc`) would need the same treatment.
+- **Fake bold = every glyph ×4, but only for non-ASCII glyphs in most files.**
+  `deduplicate_chars` collapses non-ASCII runs; ASCII runs (`100000`, `......`, `____`) are only
+  collapsed when directly adjacent to a collapsed run. Do not go back to "collapse any 4 identical
+  characters" — it turns `100000` into `100`.
+- **PDF text can contain CJK compatibility ideographs** (e.g. U+F9D1 for 六). Compare headings on
+  the NFKC-normalised line; `parse_manual_text` does this for matching only and keeps the body as is.
+- **Writes are atomic and guarded.** `write_json` replaces the file in one step; both scrapers exit
+  non-zero without writing if the listing page yields no links; a record is never replaced by an
+  empty parse (`scraper.parse_collapsed`, and the manual equivalent) nor dropped on a fetch error
+  (`_keep_previous` in both scrapers).
+- **Manuals do not store raw text**, so they cannot be re-parsed offline. Instead, a manual whose
+  record has *no* parsed sections is re-parsed every run even when its hash is unchanged (without
+  touching `last_pdf_update`), which is how manual-parser fixes reach already-stored empties.
+- **`esc()` is HTML escaping, not JS escaping.** Never interpolate data into an inline handler's JS
+  string (`onclick="f('${esc(x)}')"`): the browser decodes entities before running it. Put the value
+  in a `data-*` attribute and read `this.dataset.*` (a test enforces this for both dashboards).
 
 ---
 
@@ -198,6 +216,24 @@ verbatim. Consequence below in §6.
   cause of the english_name bug, plus a redundant `parse_case_definitions`) is gone.
 - **`diseases_raw.json` removed** (was orphaned: 283 entries, tracked, referenced by no code).
 
+**Fixed 2026-12 (review pass) — do not reintroduce:**
+- `.docx` definitions are parsed (see §6); `deduplicate_chars` no longer eats digits; manual scraper
+  keeps the previous record on failure and no longer aborts on one bad detail page; empty parses
+  never overwrite good records; JSON writes are atomic; the `onclick` XSS in `index.html` is gone.
+- **Per-disease gaps are visible.** `scraper.py` records `failed` / `missing` names in
+  `metadata.json`; `check_coverage.py` annotates them (without failing the run) and the workflow
+  opens a `data-gap` issue for diseases CDC lists but we have no record of. The aggregate coverage
+  thresholds alone could not see one disease missing.
+- Manual parser also reads fake-bold headings (布氏桿菌病) and `第X節 …` headings (新型A型流感).
+
+**Still open:**
+- Three manuals have a different document structure and parse to (almost) nothing:
+  人類免疫缺乏病毒(愛滋病毒)感染 (multi-file, chapter 壹、預防策略), 漢生病 (工作指引 with 壹、疾病介紹 …),
+  流感併發重症 (第一章 … with different section names). They need per-document mapping, not regex tweaks.
+- The daily bot commits even when only timestamps changed (`README.md`, `metadata.json`,
+  `status_report.md`), ~1 commit/day of noise. Not changed: it is a workflow/product decision.
+- GitHub often starts the `0 10 * * *` schedule 11–21 h late.
+
 **Parser quality (deferred, higher risk — see git history "Strip PDF footer/form noise"):**
 1. Table-structured content (e.g. 採檢時程表) is mangled by column-wise PDF text extraction; would
    need `pdfplumber.extract_tables()` for those specific sections.
@@ -224,7 +260,7 @@ architecture, add it here and ask the human before building on top of it.
 
 ```bash
 pip install -r requirements-dev.txt     # requests, bs4, lxml, pdfplumber, pytest
-python -m pytest -q                      # all offline; must stay green (currently 85 passing)
+python -m pytest -q                      # all offline; must stay green
 
 # Rebuild the published artifacts locally from committed JSON (no network needed):
 python build_dashboard.py && python build_manuals_dashboard.py
