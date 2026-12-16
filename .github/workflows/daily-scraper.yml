@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.10'
         cache: 'pip'
@@ -62,7 +62,7 @@ jobs:
     # lists but we have never managed to parse would otherwise stay invisible
     # (one did, for 8 months), so open a tracking issue without failing the run.
     - name: Open an issue for diseases with no data
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           const fs = require('fs');
@@ -116,13 +116,15 @@ jobs:
         cp -r api _site/
 
     - name: Upload Pages artifact
-      uses: actions/upload-pages-artifact@v3
+      uses: actions/upload-pages-artifact@v5
       with:
         path: _site
+        # v4+ drops dotfiles by default; keep .nojekyll in the published site.
+        include-hidden-files: true
 
     - name: Open an issue on failure
       if: failure()
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           const title = '🚨 Daily scraper run failed';
@@ -160,4 +162,4 @@ jobs:
     steps:
     - name: Deploy to GitHub Pages
       id: deployment
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
