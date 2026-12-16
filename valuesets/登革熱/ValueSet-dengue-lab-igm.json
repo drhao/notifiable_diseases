@@ -1,0 +1,145 @@
+{
+  "resourceType": "ValueSet",
+  "id": "dengue-lab-igm",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-sourceReference",
+      "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+    },
+    {
+      "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/definition-source",
+      "extension": [
+        {
+          "url": "disease",
+          "valueString": "登革熱"
+        },
+        {
+          "url": "section",
+          "valueString": "檢驗條件"
+        },
+        {
+          "url": "clause",
+          "valueString": "（四） 急性期（或初次採檢）血清中，登革病毒特異性 IgM 或 IgG\n抗體為陽性者。"
+        },
+        {
+          "url": "sourcePage",
+          "valueUri": "https://www.cdc.gov.tw/File/Get/V2K1Jcudq7IWXrq_zUGYZQ"
+        },
+        {
+          "url": "sourcePdf",
+          "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+        },
+        {
+          "url": "pdfHash",
+          "valueString": "sha256:2bce1b168a4c37249711b26b86fbe7ccb7d41e4fbbbff0b6deca00b01612bc02"
+        },
+        {
+          "url": "pdfUpdated",
+          "valueDate": "2026-05-15"
+        },
+        {
+          "url": "terminologyServer",
+          "valueUri": "https://tx.fhir.org/r4"
+        }
+      ]
+    }
+  ],
+  "url": "https://drhao.github.io/notifiable_diseases/fhir/ValueSet/dengue-lab-igm",
+  "version": "0.1.0",
+  "name": "DengueLabIgm",
+  "title": "登革熱檢驗條件（四）（五）：IgM 抗體（檢驗項目）",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-16",
+  "description": "登革熱病例定義「檢驗條件」條文對應之代碼草稿，由 definition-to-valueset skill 產生，尚待人工審核。 第四、五項共用；判讀（陽性／陽轉／≧4 倍上升）寫在 logic.json。",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "concept": [
+          {
+            "code": "25338-5",
+            "display": "Dengue virus IgM Ab [Presence] in Serum",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "29663-2",
+            "display": "Dengue virus IgM Ab [Presence] in Serum or Plasma by Immunoassay",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "25392-2",
+            "display": "Dengue virus IgM Ab [Presence] in Serum by Immunoblot",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "6812-2",
+            "display": "Dengue virus IgM Ab [Titer] in Serum",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "23968-1",
+            "display": "Dengue virus IgM Ab [Units/volume] in Serum",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "23992-1",
+            "display": "Dengue virus IgM Ab [Units/volume] in Serum by Immunoassay",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "104386-8",
+            "display": "Dengue virus IgM Ab [Titer] in Serum by Immunoassay --1st specimen",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          },
+          {
+            "code": "104387-6",
+            "display": "Dengue virus IgM Ab [Titer] in Serum by Immunoassay --2nd specimen",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "IgM"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

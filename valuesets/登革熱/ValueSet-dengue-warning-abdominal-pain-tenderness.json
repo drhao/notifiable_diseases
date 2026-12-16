@@ -1,0 +1,85 @@
+{
+  "resourceType": "ValueSet",
+  "id": "dengue-warning-abdominal-pain-tenderness",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-sourceReference",
+      "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+    },
+    {
+      "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/definition-source",
+      "extension": [
+        {
+          "url": "disease",
+          "valueString": "登革熱"
+        },
+        {
+          "url": "section",
+          "valueString": "臨床條件"
+        },
+        {
+          "url": "clause",
+          "valueString": "1.腹部疼痛及壓痛"
+        },
+        {
+          "url": "sourcePage",
+          "valueUri": "https://www.cdc.gov.tw/File/Get/V2K1Jcudq7IWXrq_zUGYZQ"
+        },
+        {
+          "url": "sourcePdf",
+          "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+        },
+        {
+          "url": "pdfHash",
+          "valueString": "sha256:2bce1b168a4c37249711b26b86fbe7ccb7d41e4fbbbff0b6deca00b01612bc02"
+        },
+        {
+          "url": "pdfUpdated",
+          "valueDate": "2026-05-15"
+        },
+        {
+          "url": "terminologyServer",
+          "valueUri": "https://tx.fhir.org/r4"
+        }
+      ]
+    }
+  ],
+  "url": "https://drhao.github.io/notifiable_diseases/fhir/ValueSet/dengue-warning-abdominal-pain-tenderness",
+  "version": "0.1.0",
+  "name": "DengueWarningAbdominalPainTenderness",
+  "title": "登革熱警示徵象 1：腹部疼痛／壓痛",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-16",
+  "description": "登革熱病例定義「臨床條件」條文對應之代碼草稿，由 definition-to-valueset skill 產生，尚待人工審核。 條文為「及」，經確認採任一即可（OR），見 review.md R3。",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+        "concept": [
+          {
+            "code": "21522001",
+            "display": "Abdominal pain",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "腹部疼痛"
+              }
+            ]
+          },
+          {
+            "code": "43478001",
+            "display": "Abdominal tenderness",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "壓痛"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
