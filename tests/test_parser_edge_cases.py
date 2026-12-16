@@ -35,7 +35,24 @@ def test_dedup_exact_quadruple_to_one():
 
 def test_dedup_run_of_five_collapses_to_two():
     # 5 = one group of 4 (-> 1) + 1 leftover char
-    assert deduplicate_chars("AAAAA") == "AA"
+    assert deduplicate_chars("區區區區區") == "區區"
+
+
+def test_dedup_leaves_digits_and_punctuation_alone():
+    # Regression: '100000' used to become '100' (a medical threshold!).
+    assert deduplicate_chars("白血球>100000/μL") == "白血球>100000/μL"
+    assert deduplicate_chars("AAAAA") == "AAAAA"
+    assert deduplicate_chars("目錄......1") == "目錄......1"
+    assert deduplicate_chars("----    ____") == "----    ____"
+
+
+def test_dedup_collapses_digits_inside_fake_bold_stretch():
+    # Quadrupled digits/punctuation next to quadrupled CJK are the same artefact.
+    assert deduplicate_chars("第第第第1111類類類類") == "第1類"
+    # Full-width punctuation is quadrupled even when the Latin text is not.
+    assert deduplicate_chars("（（（（Typhoid Fever））））") == "（Typhoid Fever）"
+    # ...but a legitimate number beside it (not a multiple of 4) is kept.
+    assert deduplicate_chars("量量量量10000") == "量10000"
 
 
 def test_dedup_mixed_quadruples_form_phrase():

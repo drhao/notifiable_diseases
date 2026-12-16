@@ -14,22 +14,48 @@ logger = logging.getLogger(__name__)
 
 def deduplicate_chars(text, n=4):
     """
-    Remove repeated character sequences caused by PDF extraction issues.
+    Remove repeated character sequences caused by PDF extraction issues
+    (fake-bold text is drawn n times, so every glyph comes out n times).
     e.g., '臨臨臨臨床床床床' -> '臨床' when n=4
+
+    In the CDC PDFs only CJK glyphs and full-width punctuation are affected
+    ('（（（（Typhoid Fever））））' -- the Latin text is a real bold font), so any
+    non-ASCII run is collapsed. ASCII digits, letters and punctuation repeat
+    legitimately ('100000', '......', '____'), so a run of those is only
+    collapsed when it sits directly next to another collapsed run, i.e. it is
+    part of the same fake-bold stretch ('第第第第1111類類類類' -> '第1類'). On its
+    own it is left untouched; collapsing it used to turn '100000' into '100'.
     """
     if not text:
         return text
-    result = []
-    i = 0
-    while i < len(text):
-        char = text[i]
-        # Check if next n-1 chars are the same
-        if i + n <= len(text) and all(text[i+j] == char for j in range(n)):
-            result.append(char)
-            i += n  # Skip the repeated chars
+
+    # Split into runs of identical characters: [char, length, collapse?]
+    runs = []
+    for char in text:
+        if runs and runs[-1][0] == char:
+            runs[-1][1] += 1
         else:
-            result.append(char)
-            i += 1
+            runs.append([char, 1, False])
+
+    for run in runs:
+        run[2] = run[1] >= n and ord(run[0]) > 127
+
+    # Spread to neighbouring exact-multiple runs of other characters.
+    changed = True
+    while changed:
+        changed = False
+        for i, run in enumerate(runs):
+            if run[2] or run[1] < n or run[1] % n:
+                continue
+            if (i > 0 and runs[i - 1][2]) or (i + 1 < len(runs) and runs[i + 1][2]):
+                run[2] = True
+                changed = True
+
+    result = []
+    for char, length, collapse in runs:
+        if collapse:
+            length = length // n + length % n
+        result.append(char * length)
     return ''.join(result)
 
 def normalize_text(text):
