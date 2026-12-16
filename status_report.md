@@ -1,13 +1,13 @@
 # Scraper Status Report
-**Execution Time:** 2026-12-16 04:37
+**Execution Time:** 2026-12-16 11:43
 
 ## 📢 Latest PDF Updates
 *No updates detected in this run.*
 
 ## Summary
 - **Total Diseases Found:** 74
-- **Successfully Fetched & Parsed:** 73
-- **Failed:** 1
+- **Successfully Fetched & Parsed:** 74
+- **Failed:** 0
 
 ## Detailed Status
 | Disease | Status | Category | Issues |
@@ -22,7 +22,7 @@
 | 瘧疾 | ✅ Success | 第二類 | - |
 | 茲卡病毒感染症 | ✅ Success | 第二類 | - |
 | 西尼羅熱 | ✅ Success | 第二類 | - |
-| 流行性斑疹傷寒 | ❌ Fail | 第二類 | **No PDF Link** |
+| 流行性斑疹傷寒 | ✅ Success | 第二類 | - |
 | 腸道出血性大腸桿菌感染症 | ✅ Success | 第二類 | - |
 | 傷寒 | ✅ Success | 第二類 | - |
 | 副傷寒 | ✅ Success | 第二類 | - |
