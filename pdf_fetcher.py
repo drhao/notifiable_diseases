@@ -7,7 +7,7 @@ import logging
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
-from cdc_common import BASE_URL, fetch, download_pdf
+from cdc_common import BASE_URL, fetch, download_pdf, sniff_document_kind
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +54,6 @@ def fetch_disease_links():
         cat_match = category_pattern.search(text)
         if cat_match:
             if cat_match.group(1):
-                cn_map = {'一': '1', '二': '2', '三': '3', '四': '4', '五': '5'}
                 current_category = f"第{cat_match.group(1)}類"
             else:
                 current_category = "其他"
@@ -84,10 +83,15 @@ def fetch_disease_links():
 
 def get_actual_pdf_url(viewer_url):
     """
-    Get the actual PDF download URL from the viewer page.
+    Get the actual document download URL from the viewer page.
+
+    Most links open an HTML viewer that points at the PDF. A few (.docx
+    definitions) download the file directly; then the link itself is the URL.
     """
     try:
         res = fetch(viewer_url)
+        if sniff_document_kind(res.content):
+            return viewer_url
         soup = BeautifulSoup(res.content, 'html.parser')
         pdf_link_tag = soup.select_one('a.viewer-button')
         if not pdf_link_tag:

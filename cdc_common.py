@@ -6,11 +6,16 @@ manual_scraper.py: a configured requests Session (consistent User-Agent +
 automatic retry/backoff) and the download -> sha256 -> pdfplumber-extract
 pipeline used to cache PDFs and detect updates.
 """
+import io
 import os
 import re
 import csv
+import json
 import logging
 import hashlib
+import zipfile
+import tempfile
+import xml.etree.ElementTree as ET
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -99,6 +104,26 @@ def write_csv(path, records, columns=None):
             writer.writerow(r)
 
 
+def write_json(path, obj, **dump_kwargs):
+    """
+    Write JSON atomically: dump to a temp file in the same directory, then
+    os.replace() it over the target. A crash mid-write can no longer leave a
+    truncated diseases.json behind.
+    """
+    dump_kwargs.setdefault("ensure_ascii", False)
+    dump_kwargs.setdefault("indent", 2)
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".tmp-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, **dump_kwargs)
+        os.replace(tmp_path, path)
+    except BaseException:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+        raise
+
+
 def safe_filename(name):
     """Turn a disease name into a filesystem-safe filename stem."""
     return re.sub(r'[<>:"/\\|?*]', '_', name)
@@ -117,10 +142,55 @@ def extract_pdf_text(pdf_path):
     return text.strip()
 
 
+_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def sniff_document_kind(data):
+    """
+    Identify a downloaded document from its magic bytes: 'pdf', 'docx' or None.
+    CDC serves a few definitions as Word files, and both kinds come back as
+    application/octet-stream, so the content is the only reliable signal.
+    """
+    head = (data or b"")[:1024].lstrip()
+    if head.startswith(b"%PDF"):
+        return "pdf"
+    if (data or b"")[:4] == b"PK\x03\x04":
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                if "word/document.xml" in z.namelist():
+                    return "docx"
+        except zipfile.BadZipFile:
+            return None
+    return None
+
+
+def extract_docx_text(data):
+    """
+    Extract plain text from .docx bytes: one line per paragraph (table cells
+    are paragraphs too), tabs as spaces, explicit line breaks kept. Pure, and
+    stdlib-only so Word support needs no extra dependency.
+    """
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        root = ET.fromstring(z.read("word/document.xml"))
+    lines = []
+    for paragraph in root.iter(_W + "p"):
+        parts = []
+        for el in paragraph.iter():
+            if el.tag == _W + "t":
+                parts.append(el.text or "")
+            elif el.tag == _W + "tab":
+                parts.append(" ")
+            elif el.tag in (_W + "br", _W + "cr"):
+                parts.append("\n")
+        lines.append("".join(parts))
+    return "\n".join(lines).strip()
+
+
 def download_pdf(url, dest_dir, name, expected_hash=None, timeout=DEFAULT_TIMEOUT):
     """
-    Download a PDF, save it under dest_dir/<safe_name>.pdf and return
-    (text_content, local_path, sha256_hash).
+    Download a document (PDF, or occasionally .docx), save it under
+    dest_dir/<safe_name>.<ext> and return (text_content, local_path, sha256_hash).
+    Raises ValueError if the response is neither (e.g. an HTML error page).
 
     If expected_hash is given and matches the freshly downloaded bytes, the
     text extraction is skipped and (None, local_path, hash) is returned so the
@@ -132,11 +202,17 @@ def download_pdf(url, dest_dir, name, expected_hash=None, timeout=DEFAULT_TIMEOU
     pdf_bytes = res.content
     current_hash = hashlib.sha256(pdf_bytes).hexdigest()
 
-    pdf_path = os.path.join(dest_dir, f"{safe_filename(name)}.pdf")
+    kind = sniff_document_kind(pdf_bytes)
+    if kind is None:
+        raise ValueError(f"{url} is neither a PDF nor a .docx")
+
+    pdf_path = os.path.join(dest_dir, f"{safe_filename(name)}.{kind}")
     with open(pdf_path, "wb") as f:
         f.write(pdf_bytes)
 
     if expected_hash and current_hash == expected_hash:
         return None, pdf_path, current_hash
 
+    if kind == "docx":
+        return extract_docx_text(pdf_bytes), pdf_path, current_hash
     return extract_pdf_text(pdf_path), pdf_path, current_hash
