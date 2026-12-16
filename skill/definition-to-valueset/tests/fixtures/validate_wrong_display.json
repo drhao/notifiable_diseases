@@ -1,0 +1,59 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "result",
+      "valueBoolean": false
+    },
+    {
+      "name": "system",
+      "valueUri": "http://snomed.info/sct"
+    },
+    {
+      "name": "code",
+      "valueCode": "386661006"
+    },
+    {
+      "name": "version",
+      "valueString": "http://snomed.info/sct/900000000000207008/version/20260701"
+    },
+    {
+      "name": "display",
+      "valueString": "Fever"
+    },
+    {
+      "name": "message",
+      "valueString": "Wrong Display Name 'Headache' for http://snomed.info/sct#386661006. Valid display is one of 5 choices: 'Fever' (en), 'Fever (finding)' (en), 'Pyrexial' (en), 'Pyrexia' (en) or 'Febrile' (en) (for the language(s) '--')"
+    },
+    {
+      "name": "issues",
+      "resource": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "severity": "error",
+            "code": "invalid",
+            "details": {
+              "text": "Wrong Display Name 'Headache' for http://snomed.info/sct#386661006. Valid display is one of 5 choices: 'Fever' (en), 'Fever (finding)' (en), 'Pyrexial' (en), 'Pyrexia' (en) or 'Febrile' (en) (for the language(s) '--')",
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/tools/CodeSystem/tx-issue-type",
+                  "code": "invalid-display"
+                }
+              ]
+            },
+            "expression": [
+              "display"
+            ],
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "Display_Name_for__should_be_one_of__instead_of"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

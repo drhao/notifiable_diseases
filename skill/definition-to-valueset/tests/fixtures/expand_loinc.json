@@ -1,0 +1,69 @@
+{
+  "resourceType": "ValueSet",
+  "url": "http://loinc.org/vs",
+  "version": "2.83",
+  "status": "active",
+  "name": "LOINC Value Set - all LOINC codes",
+  "date": "2026-12-16T11:14:01.193Z",
+  "experimental": false,
+  "expansion": {
+    "timestamp": "2026-12-16T11:14:01.193Z",
+    "identifier": "urn:uuid:0f85ce7d-d5ee-471b-85be-590ac117195c",
+    "parameter": [
+      {
+        "name": "filter",
+        "valueString": "dengue virus ns1 ag"
+      },
+      {
+        "name": "count",
+        "valueInteger": 8
+      },
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://loinc.org|2.83"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://loinc.org",
+        "code": "LP185377-1",
+        "display": "Dengue virus NS1 Ag"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "LP377328-2",
+        "display": "Dengue virus NS1 Ag | Serum or Plasma | Microbiology"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "91064-6",
+        "display": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "LP377329-0",
+        "display": "Dengue virus NS1 Ag | Serum, Plasma or Blood | Microbiology"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "101206-1",
+        "display": "Dengue virus NS1 Ag [Units/volume] in Serum or Plasma by Immunoassay"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "75377-2",
+        "display": "Dengue virus NS1 Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "LP268233-6",
+        "display": "Dengue virus Ab.IgG & IgM & NS1 Ag panel"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "104595-4",
+        "display": "Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma"
+      }
+    ]
+  }
+}
