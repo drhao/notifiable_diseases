@@ -59,3 +59,15 @@ def test_write_csv_handles_empty(tmp_path):
     path = tmp_path / "out.csv"
     write_csv(str(path), [])
     assert path.read_text(encoding="utf-8-sig").strip() == ""
+
+
+def test_no_data_interpolated_into_inline_js_strings():
+    # esc() is HTML escaping: inside an on*="..." attribute the browser decodes
+    # &#39; back to ' before running the JS, so `='${esc(x)}'` is injectable.
+    # Data must travel in data-* attributes and be read via dataset instead.
+    import re
+    import build_dashboard
+    import build_manuals_dashboard
+    for template in (build_dashboard.HTML_TEMPLATE, build_manuals_dashboard.HTML_TEMPLATE):
+        for handler in re.findall(r'on[a-z]+="([^"]*)"', template):
+            assert "${" not in handler, handler

@@ -419,7 +419,7 @@ __SECURITY_JS__
         if (recentUpdates.length > 0) {
             banner.style.display = 'block';
             let html = `<strong>✨ 剛更新 (最近30天內):</strong> `;
-            const links = recentUpdates.map(d => `<a href="#" onclick="searchInput.value='${esc(d.name)}'; render(searchInput.value); return false;" style="color:#a16207; font-weight:500; text-decoration:none;">${esc(d.name)}</a>`);
+            const links = recentUpdates.map(d => `<a href="#" data-name="${esc(d.name)}" onclick="searchInput.value=this.dataset.name; render(searchInput.value); return false;" style="color:#a16207; font-weight:500; text-decoration:none;">${esc(d.name)}</a>`);
             html += links.join("、");
             banner.innerHTML = html;
         }
