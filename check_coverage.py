@@ -15,16 +15,24 @@ Two signals are checked per dataset:
   * shrinkage -- record count dropping sharply vs the previously committed data
     (catches "diseases silently disappeared" breaks).
 
-Thresholds are env-tunable: COVERAGE_MIN_RATE (default 0.6) and
-COVERAGE_MAX_SHRINK (default 0.30).
+Those two only see collapse. A third check, quality_issues(), reads each case
+definition for content that is present but wrong (lost subtypes, page furniture,
+a symptom as the English name...). Every issue is annotated; the run fails only
+when more than COVERAGE_MAX_QUALITY of the records have one, so a single odd
+document can't block everyone else's update.
+
+Thresholds are env-tunable: COVERAGE_MIN_RATE (default 0.6),
+COVERAGE_MAX_SHRINK (default 0.30) and COVERAGE_MAX_QUALITY (default 0.10).
 """
 import os
+import re
 import sys
 import json
 import logging
 import subprocess
 
 from cdc_common import setup_logging
+from data_parser import count_case_headers, is_noise_line
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +60,47 @@ def case_ok(rec):
 
 def manual_ok(rec):
     return sum(1 for k in MANUAL_SECTIONS if _nonempty(rec.get(k))) >= MANUAL_MIN
+
+
+PROSE_SECTIONS = ["臨床條件", "檢驗條件", "流行病學條件", "通報定義", "疾病分類"]
+# Sections a document genuinely does not have (checked by hand against the PDF).
+KNOWN_ABSENT = {
+    "新冠併發重症": {"流行病學條件"},
+    "球黴菌症": {"檢驗條件", "通報定義", "疾病分類"},   # 送驗條件 only, no case definition
+}
+_SECTION_HEADING = re.compile(
+    r'^\s*[一二三四五六]\s*、\s*(?:' + '|'.join(PROSE_SECTIONS + ["檢體採檢送驗事項"]) + r')\s*(?:[:：]|$)')
+_TABLE_HEADER = re.compile(r'採檢項目.*(?:採檢目的|檢體種類|採檢單位)')
+
+
+def quality_issues(rec):
+    """Human-readable problems with one case definition (empty list == clean)."""
+    issues = []
+    absent = KNOWN_ABSENT.get(rec.get("name"), set())
+    for key in PROSE_SECTIONS:
+        text = rec.get(key) or ""
+        if not text.strip() and key not in absent:
+            issues.append(f"{key} is empty")
+        lines = text.split("\n")
+        if any(is_noise_line(l, bare_page_numbers=True) for l in lines):
+            issues.append(f"{key} contains a page number or revision stamp")
+        if any(_SECTION_HEADING.match(l) for l in lines):
+            issues.append(f"{key} swallowed the next section")
+        if any(_TABLE_HEADER.search(l) for l in lines):
+            issues.append(f"{key} contains the sampling table")
+
+    expected = count_case_headers(rec.get("疾病分類"))
+    found = sum(1 for c in rec.get("case_classification") or []
+                for k in CASE_STRUCT if _nonempty(c.get(k)))
+    if found != expected:
+        issues.append(f"疾病分類 has {expected} case headings but {found} were structured")
+
+    name = rec.get("english_name") or ""
+    if not re.search(r"[A-Za-z]{3}", name):
+        issues.append(f"english_name looks wrong: {name!r}")
+    elif f"（{name}）".lower() in (rec.get("臨床條件") or "").lower():
+        issues.append(f"english_name is a symptom: {name!r}")
+    return issues
 
 
 def dataset_stats(records, ok_fn):
@@ -131,7 +180,10 @@ def main():
     min_rate = float(os.environ.get("COVERAGE_MIN_RATE", "0.6"))
     max_shrink = float(os.environ.get("COVERAGE_MAX_SHRINK", "0.30"))
 
-    cases = dataset_stats(_load("diseases.json"), case_ok)
+    max_quality = float(os.environ.get("COVERAGE_MAX_QUALITY", "0.10"))
+
+    case_records = _load("diseases.json")
+    cases = dataset_stats(case_records, case_ok)
     manuals = dataset_stats(_load("disease_manuals.json"), manual_ok)
     logger.info("Case definitions: %d records, %d well-parsed (%.0f%%)",
                 cases["total"], cases["ok"], cases["rate"] * 100)
@@ -142,6 +194,16 @@ def main():
                         min_rate, max_shrink)
     problems += evaluate("disease manuals", manuals, _prev_count("disease_manuals.json"),
                          min_rate, max_shrink)
+
+    flagged = {r.get("name"): q for r in case_records if (q := quality_issues(r))}
+    logger.info("Case definitions: %d of %d have quality issues", len(flagged), cases["total"])
+    for name, issues in flagged.items():
+        msg = f"{name}: " + "; ".join(issues)
+        logger.warning(msg)
+        _annotate("warning", msg)
+    if case_records and len(flagged) / len(case_records) > max_quality:
+        problems.append(f"case definitions: {len(flagged)}/{len(case_records)} records have "
+                        f"quality issues (max allowed {max_quality:.0%})")
 
     for level, msg in gap_messages(_load("metadata.json")):
         logger.log(logging.ERROR if level == "error" else logging.WARNING, msg)

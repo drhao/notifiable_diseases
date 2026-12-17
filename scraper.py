@@ -2,13 +2,14 @@
 scraper.py - Main script to fetch and parse Taiwan CDC notifiable disease definitions.
 """
 import json
+import re
 import time
 import difflib
 import html
 import logging
 
 from pdf_fetcher import fetch_disease_links, get_actual_pdf_url, download_and_extract_pdf
-from data_parser import build_record
+from data_parser import PARSER_VERSION, build_record, clean_section_text
 from cdc_common import write_csv, write_json, setup_logging
 
 logger = logging.getLogger(__name__)
@@ -64,18 +65,92 @@ def diff_texts(old_text, new_text):
     if not new_text:
         return ""
 
-    matcher = difflib.SequenceMatcher(None, old_text, new_text)
+    # Compare with all whitespace removed: PDF extraction moves line breaks and
+    # spaces around freely, and those are not changes to the definition. The
+    # output keeps new_text's own whitespace.
+    old_pos = [i for i, c in enumerate(old_text) if not c.isspace()]
+    new_pos = [i for i, c in enumerate(new_text) if not c.isspace()]
+    matcher = difflib.SequenceMatcher(
+        None, [old_text[i] for i in old_pos], [new_text[i] for i in new_pos])
+
+    def old_segment(i1, i2):
+        return html.escape(old_text[old_pos[i1]:old_pos[i2 - 1] + 1])
+
+    def new_segment(j1, j2):
+        """(changed text, the whitespace that follows it)"""
+        end = new_pos[j2 - 1] + 1
+        after = new_pos[j2] if j2 < len(new_pos) else len(new_text)
+        return html.escape(new_text[new_pos[j1]:end]), new_text[end:after]
+
     result = []
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag in ('replace', 'delete'):
+            result.append(f'<del style="color: #9ca3af;">{old_segment(i1, i2)}</del>')
         if tag == 'equal':
-            result.append(html.escape(new_text[j1:j2]))
-        elif tag == 'insert' or tag == 'replace':
-            if tag == 'replace':
-                result.append(f'<del style="color: #9ca3af;">{html.escape(old_text[i1:i2])}</del>')
-            result.append(f'<b style="color: #ea580c; background: #ffedd5;">{html.escape(new_text[j1:j2])}</b>')
-        elif tag == 'delete':
-            result.append(f'<del style="color: #9ca3af;">{html.escape(old_text[i1:i2])}</del>')
+            result.extend(new_segment(j1, j2))
+        elif tag in ('insert', 'replace'):
+            text, space = new_segment(j1, j2)
+            result.append(f'<b style="color: #ea580c; background: #ffedd5;">{text}</b>{space}')
     return "".join(result)
+
+
+DIFF_FIELDS = ["臨床條件", "檢驗條件", "流行病學條件", "通報定義", "疾病分類", "檢體採檢送驗事項",
+               "suspected_case", "probable_case", "confirmed_case"]
+# Stored before update tracking existed; it never was a real update date.
+PLACEHOLDER_DATE = "2023-01-01"
+
+
+def same_text(a, b):
+    """True if two texts differ in whitespace only."""
+    return "".join((a or "").split()) == "".join((b or "").split())
+
+
+def changed_fields(old_record, new_record):
+    """The fields whose wording (not just layout) differs between two parses."""
+    return [k for k in DIFF_FIELDS if not same_text(old_record.get(k), new_record.get(k))]
+
+
+def _text_before(diff_html):
+    """Recover the old text from diff_texts() output."""
+    without_new = re.sub(r'<b style="[^"]*">.*?</b>', '', diff_html, flags=re.S)
+    return html.unescape(re.sub(r'</?del[^>]*>', '', without_new))
+
+
+def upgrade_record(record):
+    """
+    Bring a stored record up to the current parser without its PDF.
+
+    The PDF-hash cache skips parsing for unchanged files, so a parser fix would
+    otherwise never reach them. Every record keeps its raw `content`, which is
+    re-parsed here once per PARSER_VERSION. This is not a CDC update, so
+    last_pdf_update stays; stored diffs are rebuilt, and dropped if all they
+    showed was layout or page furniture. Pure apart from mutating `record`.
+    """
+    if record.get("parser_version") == PARSER_VERSION or not record.get("content"):
+        return False
+    fields = build_record(record["content"], record.get("name"))
+    if parse_collapsed(record, fields):
+        logger.warning("Re-parse of %s came out empty; keeping the stored parse.", record.get("name"))
+        return False
+
+    for k in ("case_classification", "classification_note"):
+        record.pop(k, None)
+    record.update(fields)
+    if record.get("last_pdf_update") == PLACEHOLDER_DATE:
+        record["last_pdf_update"] = None
+
+    for k in DIFF_FIELDS:
+        diff = record.pop(k + "_diff", None)
+        if not diff:
+            continue
+        before = clean_section_text(_text_before(diff), bare_page_numbers=k != "檢體採檢送驗事項")
+        # With several subtypes the old flat field held only the last one, so
+        # its diff can't be lined up with the new text (疾病分類_diff can).
+        if k.endswith("_case") and len(record.get("case_classification", [])) > 1:
+            continue
+        if not same_text(before, record.get(k)):
+            record[k + "_diff"] = diff_texts(before, record.get(k, ""))
+    return True
 
 
 def main():
@@ -95,6 +170,10 @@ def main():
     links = [d for d in links if "後天免疫缺乏症候群（AIDS）個案報告單" not in d.get('name', '')]
     logger.info("Filtered out confidential entries, remaining %d links.", len(links))
     
+    upgraded = [d['name'] for d in existing_data.values() if upgrade_record(d)]
+    if upgraded:
+        logger.info("Re-parsed %d stored records with parser version %d.", len(upgraded), PARSER_VERSION)
+
     results = []
     status_records = []
     updated_diseases = []
@@ -149,13 +228,10 @@ def main():
         
         disease['pdf_hash'] = current_hash
         disease['last_pdf_update'] = now_date_str
-        if old_disease:
-            updated_diseases.append(disease['name'])
-            record['updated_now'] = True
-        
+
         disease['content'] = content
         disease['pdf_path'] = pdf_path
-        structured_fields = build_record(content)  # sections + case defs + english_name
+        structured_fields = build_record(content, disease["name"])  # sections + case defs + names/dates
         if parse_collapsed(old_disease, structured_fields):
             # Keep the old pdf_hash too, so this is retried (and reported) every run.
             logger.warning("New document for %s parsed empty; keeping previous record.", disease['name'])
@@ -165,13 +241,20 @@ def main():
             continue
         disease.update(structured_fields)
         
-        # Compute diffs if updated
-        if record.get('updated_now') and old_disease:
-            for k in ["臨床條件", "檢驗條件", "流行病學條件", "通報定義", "疾病分類", "檢體採檢送驗事項", "suspected_case", "probable_case", "confirmed_case"]:
-                val_old = old_disease.get(k, "")
-                val_new = disease.get(k, "")
-                if val_old != val_new:
-                    disease[k + "_diff"] = diff_texts(val_old, val_new)
+        if old_disease:
+            changed = changed_fields(old_disease, disease)
+            if changed:
+                updated_diseases.append(disease['name'])
+                record['updated_now'] = True
+                for k in changed:
+                    disease[k + "_diff"] = diff_texts(old_disease.get(k, ""), disease.get(k, ""))
+            else:
+                # Re-issued file, same wording: not an update worth announcing.
+                logger.info("  Only layout/metadata changed; keeping the previous update date.")
+                disease['last_pdf_update'] = old_disease.get('last_pdf_update')
+                for k in DIFF_FIELDS:
+                    if old_disease.get(k + "_diff"):
+                        disease[k + "_diff"] = old_disease[k + "_diff"]
         
         results.append(disease)
         

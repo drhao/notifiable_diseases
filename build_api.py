@@ -48,6 +48,7 @@ def _summary_row(record):
         "english_name": record.get("english_name"),
         "category": record.get("source_category") or record.get("category"),
         "last_pdf_update": record.get("last_pdf_update"),
+        "revision_date": record.get("revision_date"),
     }
 
 

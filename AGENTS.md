@@ -137,11 +137,10 @@ verbatim. Consequence below in §6.
 - **The CDC site returns 403 to sandbox/CI-less environments.** You cannot fetch `cdc.gov.tw` from
   a dev sandbox to verify scraping/HTML structure. Design parsers to be testable from saved
   fixtures; verify live behavior only in CI.
-- **The hash cache means parser changes do NOT retroactively apply.** If you improve a parser,
-  existing records whose PDF is unchanged keep their *old* parse until the PDF changes. To apply a
-  parser fix to already-stored data you must run a one-time migration over the JSON (pure string
-  work, no re-download) — this is exactly how the footer/`【密件】` cleanup was rolled out. Budget
-  for a migration whenever you change parsing output.
+- **Changed the case-definition parser? Bump `data_parser.PARSER_VERSION`.** The hash cache skips
+  parsing for unchanged PDFs, so `scraper.upgrade_record()` re-parses every stored record from its
+  saved `content` once per version. Forget the bump and existing records keep the *old* parse.
+  Manuals have no such mechanism (they store no raw text).
 - **`re.sub` interprets backslashes in the replacement string.** Building JS `\uXXXX` escapes via
   `re.sub` silently halved the backslashes and produced no-op escapes. Use `str.replace` or a
   backslash constant (`bs = "\\"`) for escape-generation, and *test the actual output bytes*.
@@ -215,6 +214,18 @@ verbatim. Consequence below in §6.
 - **Single parse path.** The old drift between `scraper.main` and `data_parser.main` (the root
   cause of the english_name bug, plus a redundant `parse_case_definitions`) is gone.
 - **`diseases_raw.json` removed** (was orphaned: 283 entries, tracked, referenced by no code).
+
+**Fixed 2026-12 (case-definition quality pass) — do not reintroduce:**
+- **Subtypes.** 肉毒桿菌中毒, 漢他病毒症候群, 庫賈氏病 and 小兒麻痺症/AFP define classes per subtype; the old
+  parser let the last one overwrite the rest. `case_classification` is the full list (one entry per
+  subtype); the flat `*_case` fields label each part 【subtype】. `classification_note` holds text
+  before the first class.
+- **Dates.** `last_pdf_update` = the day we saw the wording change (null if never; the old
+  `2023-01-01` was a placeholder). `revision_date` = the date printed in the document
+  (`YYYY-MM[-DD]`), null for the ~60 documents that print none.
+- **Update noise.** Whitespace/page-furniture-only changes are no longer updates or diffs.
+- **`check_coverage.quality_issues()`** checks each record for wrong-but-present content. A section
+  a document really lacks goes in `KNOWN_ABSENT`, after checking the PDF.
 
 **Fixed 2026-12 (review pass) — do not reintroduce:**
 - `.docx` definitions are parsed (see §6); `deduplicate_chars` no longer eats digits; manual scraper

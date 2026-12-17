@@ -37,7 +37,8 @@ def test_build_api_payloads_structure_and_counts():
     # summary is compact
     row = p["summary.json"]["case_definitions"][0]
     assert row == {"name": "A", "english_name": "A-en",
-                   "category": "第1類", "last_pdf_update": "2026-06-01"}
+                   "category": "第1類", "last_pdf_update": "2026-06-01",
+                   "revision_date": None}
     assert "臨床條件" not in row
 
 

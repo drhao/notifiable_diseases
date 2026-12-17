@@ -156,6 +156,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             position: relative;
         }
         
+        .subtype {
+            font-weight: 600;
+            margin: 10px 0 4px;
+            padding-top: 6px;
+            border-top: 1px solid #e5e7eb;
+        }
         .cell-content.expanded {
             max-height: none;
         }
@@ -483,6 +489,7 @@ __SECURITY_JS__
                 let html = `<td>
                     <div><span style="font-weight:600">${esc(d.name)}</span>${d.category_tag ? `<span class="tag">${esc(d.category_tag)}</span>` : ''}${updatedBadgeHtml}</div>
                     ${d.english_name ? `<div style="font-size:0.8rem; color:#555; margin-top:2px">${esc(d.english_name)}</div>` : ''}
+                    ${d.revision_date ? `<div style="font-size:0.75rem; color:#777; margin-top:2px">文件修訂 ${esc(d.revision_date)}</div>` : ''}
                     <a href="${esc(safeUrl(d.url))}" target="_blank" class="pdf-link">View PDF</a>
                 </td>`;
                 
@@ -501,20 +508,38 @@ __SECURITY_JS__
                             return (isUpdated && caseDiff) ? renderDiff(caseDiff) : esc(caseRaw);
                         };
                         
-                        if (d.suspected_case) {
+                        // Text before the first class, e.g. 由防疫醫師審查判定.
+                        if (d.classification_note) {
+                            html += `<div style="margin-bottom:8px; color:#555">${esc(d.classification_note)}</div>`;
+                        }
+
+                        // Several subtypes: show each with its own classes, unless
+                        // there is a recent diff to show on the (labelled) flat fields.
+                        const classes = d.case_classification || [];
+                        const hasDiff = isUpdated && (d.suspected_case_diff || d.probable_case_diff || d.confirmed_case_diff);
+                        const bySubtype = classes.length > 1 && !hasDiff;
+                        if (bySubtype) {
+                            const CLASS_LABELS = [
+                                ['suspected_case', '可能病例 Suspected', '#eab308'],
+                                ['probable_case', '極可能病例 Probable', '#f97316'],
+                                ['confirmed_case', '確定病例 Confirmed', '#ef4444']];
+                            classes.forEach(c => {
+                                html += `<div class="subtype">${esc(c.subtype)}</div>`;
+                                CLASS_LABELS.forEach(([k, label, color]) => {
+                                    if (c[k]) html += `<div style="margin-bottom:8px"><strong style="color:${color}; font-size:0.85em">${label}</strong><br>${esc(c[k])}</div>`;
+                                });
+                            });
+                        }
+
+                        if (!bySubtype && d.suspected_case) {
                             html += `<div style="margin-bottom:8px"><strong style="color:#eab308; font-size:0.85em">可能病例 Suspected</strong><br>${printCase(d.suspected_case, d.suspected_case_diff)}</div>`;
                         }
-                        if (d.probable_case) {
+                        if (!bySubtype && d.probable_case) {
                             html += `<div style="margin-bottom:8px"><strong style="color:#f97316; font-size:0.85em">極可能病例 Probable</strong><br>${printCase(d.probable_case, d.probable_case_diff)}</div>`;
                         }
-                        if (d.confirmed_case) {
+                        if (!bySubtype && d.confirmed_case) {
                             html += `<div><strong style="color:#ef4444; font-size:0.85em">確定病例 Confirmed</strong><br>${printCase(d.confirmed_case, d.confirmed_case_diff)}</div>`;
                         }
-                        
-                        // If there is leftover text in "疾病分類" that wasn't parsed? 
-                        // Our parser splits by keys, so we only captured what was under keys.
-                        // d['疾病分類'] contains the full original text.
-                        // We can just show the structured parts.
                         
                         html += `</div>
                         <button class="toggle-btn" onclick="toggle(this)" style="display:none">Show More</button>

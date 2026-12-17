@@ -86,21 +86,42 @@ def normalize_text(text):
 _FOOTER_PAGE = re.compile(
     r'^(?:\d+\s*/\s*\d+|第?\s*\d+\s*頁(?:\s*/\s*共?\s*\d+\s*頁)?|[-–—]\s*\d+\s*[-–—])$'
 )
+# Revision stamp on a line of its own: '114年11月修訂', '2019年10月',
+# '2026年10月29日', '修訂日期：113 年 8 月 5 日',
+# '2024年11月12日修訂，2025年1月1日實施'.
 _FOOTER_DATE = re.compile(
-    r'^\d{2,3}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日\s*'
-    r'(?:修訂|核定|公告|訂定|制定|增訂|修正|發布)?$'
+    r'^(?:修訂日期\s*[:：]\s*)?'
+    r'(?P<year>\d{2,4})\s*年\s*(?P<month>\d{1,2})\s*月(?:\s*(?P<day>\d{1,2})\s*日)?\s*'
+    r'(?:修訂|核定|公告|訂定|制定|增訂|修正|發布)?'
+    r'(?:\s*[，,]\s*\d{2,4}\s*年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?\s*(?:起)?(?:實施|生效))?$'
 )
+# '李斯特菌症（Listeriosis）病例定義-1'
+_FOOTER_TITLE = re.compile(r'^.{1,60}病例定義\s*[-–—]\s*\d{1,3}$')
+# A page number alone on its line. Only safe in the prose sections: inside a
+# flattened 採檢 table a lone number can be a real cell value.
+_BARE_PAGE = re.compile(r'^\d{1,3}$')
 _FOOTER_AGENCY = re.compile(r'疾病管制署.*(?:FAX|傳真|電話|（0\d|\(0\d)')
 # Some case-definition PDFs append a blank case-report form; it starts with a
 # 【密件】 title line. Everything from there on is form noise, not a definition.
 _FORM_BOUNDARY = re.compile(r'^\s*【密件】')
 
 
-def clean_section_text(text):
+def is_noise_line(line, bare_page_numbers=False):
+    """True if a whole line is page furniture rather than document content."""
+    stripped = line.strip()
+    return bool(_FOOTER_PAGE.match(stripped)
+                or _FOOTER_DATE.match(stripped)
+                or _FOOTER_TITLE.match(stripped)
+                or _FOOTER_AGENCY.search(stripped)
+                or (bare_page_numbers and _BARE_PAGE.match(stripped)))
+
+
+def clean_section_text(text, bare_page_numbers=False):
     """
     Remove page-footer/boilerplate noise left inside a parsed section:
     standalone page numbers, approval/revision date stamps, the agency contact
     footer, and any embedded case-report-form block (cut at its 【密件】 boundary).
+    bare_page_numbers also drops lines that are just '1', '2', ... (prose only).
 
     Pure and idempotent; only whole noise lines are dropped, so legitimate text
     is never partially mangled.
@@ -111,13 +132,35 @@ def clean_section_text(text):
     for line in text.split('\n'):
         if _FORM_BOUNDARY.match(line):
             break  # form block begins here -> drop it and everything after
-        stripped = line.strip()
-        if (_FOOTER_PAGE.match(stripped)
-                or _FOOTER_DATE.match(stripped)
-                or _FOOTER_AGENCY.search(stripped)):
+        if is_noise_line(line, bare_page_numbers):
             continue
         out.append(line)
     return '\n'.join(out).strip()
+
+
+def extract_revision_date(content):
+    """
+    The newest revision date printed in the document, as 'YYYY-MM-DD' or
+    'YYYY-MM' (many documents print no day), or None if it prints none. ROC
+    years are converted. Only stamps on a line of their own count, so a date
+    mentioned in a criterion is never mistaken for one.
+    """
+    dates = []
+    for line in normalize_text(content or "").split('\n'):
+        if _FORM_BOUNDARY.match(line):
+            break
+        m = _FOOTER_DATE.match(line.strip())
+        if not m:
+            continue
+        year, month = int(m.group('year')), int(m.group('month'))
+        year += 1911 if year < 1000 else 0
+        if not (1990 <= year <= 2100 and 1 <= month <= 12):
+            continue
+        date = f"{year:04d}-{month:02d}"
+        if m.group('day'):
+            date += f"-{int(m.group('day')):02d}"
+        dates.append(date)
+    return max(dates) if dates else None
 
 
 def parse_disease_content(content):
@@ -162,11 +205,27 @@ def parse_disease_content(content):
         r'(' + '|'.join(headers_map) + r')'  # Header name
         r'\s*[:：]?\s*$'  # End of line (optionally with colon)
     )
+    # Heading with its whole content on the same line: "三、流行病學條件：NA".
+    # Chinese numerals only, so a numbered list item is never taken for one.
+    inline_header = re.compile(
+        r'^\s*([一二三四五六壹貳參肆伍陸])\s*[、.]\s*(?:\S+\s+)?'
+        r'(' + '|'.join(headers_map) + r')\s*[:：]\s*(\S.*)$'
+    )
+    # Unnumbered title of an appended sampling table:
+    # "水痘併發症檢體採檢與檢驗方法", "「球黴菌症」檢體採檢及運送規定".
+    sampling_title = re.compile(r'^\S{0,20}檢體採檢[及與]\S{2,8}$')
 
     for line in lines:
         stripped_line = line.strip()
-        match = header_pattern.match(stripped_line)
-        
+        match = header_pattern.match(stripped_line) or inline_header.match(stripped_line)
+
+        if (current_section and current_section != "檢體採檢送驗事項"
+                and sampling_title.match(stripped_line)):
+            sections[current_section] = "\n".join(buffer).strip()
+            current_section = "檢體採檢送驗事項"
+            buffer = [line]
+            continue
+
         if match:
              header_name = match.group(2)  # Group 2 is the header name (group 1 is the numeral)
              
@@ -181,7 +240,7 @@ def parse_disease_content(content):
                      sections[current_section] = "\n".join(buffer).strip()
                  
                  current_section = header_name
-                 buffer = []
+                 buffer = [match.group(3)] if match.re is inline_header else []
                  continue
 
         if current_section:
@@ -193,13 +252,16 @@ def parse_disease_content(content):
     # Strip page-footer/boilerplate noise from every section before anything
     # downstream (incl. the case-definition parse) sees it.
     for key in sections:
-        sections[key] = clean_section_text(sections[key])
+        sections[key] = clean_section_text(
+            sections[key], bare_page_numbers=key != "檢體採檢送驗事項")
 
-    # Parse Case Definitions automatically
-    # Note: parse_case_definitions is defined later in the file, but available at runtime
-    case_defs = parse_case_definitions(sections.get("疾病分類", ""))
-    case_defs = {k: clean_section_text(v) for k, v in case_defs.items()}
-    sections.update(case_defs)
+    # Structured classification: the full list, plus the flat fields.
+    note, classes = parse_case_classification(sections["疾病分類"])
+    if classes:
+        sections.update(flatten_classification(classes))
+        sections["case_classification"] = classes
+    if note:
+        sections["classification_note"] = note
 
     return sections
 
@@ -209,8 +271,13 @@ def extract_english_name(content):
     Extracts English name from the first few lines of content.
     Typically found inside parentheses: (English Name) or （English Name）
     """
-    # Look at the first 300 characters or 6 lines (to avoid picking up sub-types in clinical conditions)
-    head_lines = content.split("\n")[:6]
+    # Only the title block: stop at the first numbered section, so a symptom such
+    # as （Paroxysmal cough） or （≧38°C） can't be taken for the disease name.
+    head_lines = []
+    for line in content.split("\n")[:6]:
+        if re.match(r'^\s*[一壹1]\s*[、.]', line):
+            break
+        head_lines.append(line)
     head = "\n".join(head_lines)
     
     # Strategy 1: Pattern to find content inside parens
@@ -257,6 +324,108 @@ def extract_english_name(content):
 
     return ""
 
+CASE_KEYS = {
+    "可能病例": "suspected_case",
+    "極可能病例": "probable_case",
+    "確定病例": "confirmed_case",
+}
+_NUMBERING = r'(?:[\(（][一二三四五六七八九十0-9]+[\)）]|[0-9]+\s*\.|[一二三四五六七八九十]+\s*、)'
+# "（一） 可能病例：", "1. 確定病例", "確定病例：", and with the subtype in front:
+# "（一） AFP 確定病例：". The subtype form needs both numbering and a colon.
+_CASE_HEADER = re.compile(
+    r'^\s*' + _NUMBERING + r'?\s*(?P<key>極可能病例|可能病例|確定病例)\s*[:：]?')
+_PREFIXED_CASE_HEADER = re.compile(
+    r'^\s*' + _NUMBERING + r'\s*(?P<subtype>[^\s，。：:（）()符]{1,12}?)\s*'
+    r'(?P<key>極可能病例|可能病例|確定病例)\s*[:：]')
+_SUBTYPE_HEADER = re.compile(r'^\s*' + _NUMBERING + r'\s*(?P<subtype>[^。；]{2,60}?)\s*[:：]?\s*$')
+
+
+def count_case_headers(classification_text):
+    """How many 可能/極可能/確定病例 headings the text contains (for QA)."""
+    return sum(1 for line in normalize_text(classification_text or "").split('\n')
+               if _CASE_HEADER.match(line) or _PREFIXED_CASE_HEADER.match(line))
+
+
+def parse_case_classification(classification_text):
+    """
+    Parse '疾病分類' into (note, classes).
+
+    classes is a list with one entry per subtype, in document order:
+        {"subtype": "食因型肉毒桿菌中毒", "suspected_case": "",
+         "probable_case": "...", "confirmed_case": "..."}
+    Most diseases have a single entry with subtype "". A subtype heading is a
+    short numbered line directly followed by a case heading ("（二） 漢他病毒肺
+    症候群" / "1. 可能病例：NA").
+
+    note is any text before the first heading (e.g. 由防疫醫師審查判定).
+    """
+    lines = [l.strip() for l in normalize_text(classification_text or "").split('\n')]
+    following = [""] * len(lines)      # next non-blank line
+    upcoming = ""
+    for i in range(len(lines) - 1, -1, -1):
+        following[i] = upcoming
+        upcoming = lines[i] or upcoming
+
+    note, classes, buffer = [], [], []
+    current = key = None
+
+    def start(subtype):
+        entry = {"subtype": subtype, "suspected_case": "", "probable_case": "", "confirmed_case": ""}
+        classes.append(entry)
+        return entry
+
+    def close():
+        if current is not None and key:
+            current[key] = "\n".join(buffer).strip()
+
+    for i, line in enumerate(lines):
+        header = _CASE_HEADER.match(line)
+        prefixed = None if header else _PREFIXED_CASE_HEADER.match(line)
+        if header or prefixed:
+            close()
+            new_key = CASE_KEYS[(header or prefixed).group("key")]
+            if prefixed:
+                if current is None or current["subtype"] != prefixed.group("subtype"):
+                    current = start(prefixed.group("subtype"))
+            elif current is None or current[new_key]:
+                # A repeated heading always opens a new entry: never overwrite.
+                current = start("")
+            key = new_key
+            rest = line[(header or prefixed).end():].strip()
+            buffer = [rest] if rest else []
+            continue
+
+        subtype = _SUBTYPE_HEADER.match(line)
+        if (subtype and _CASE_HEADER.match(following[i])
+                and not re.search(r'符合|具有|條件|排除', line)):
+            close()
+            current, key, buffer = start(subtype.group("subtype")), None, []
+            continue
+
+        if key:
+            buffer.append(line)
+        elif current is None:
+            note.append(line)
+    close()
+
+    return "\n".join(note).strip() if classes else "", classes
+
+
+def flatten_classification(classes):
+    """
+    The flat suspected/probable/confirmed_case strings. With several subtypes,
+    each part is labelled 【subtype】 so no subtype is lost or misattributed.
+    """
+    flat = {}
+    for key in CASE_KEYS.values():
+        if len(classes) == 1 and not classes[0]["subtype"]:
+            flat[key] = classes[0][key]
+        else:
+            flat[key] = "\n".join(
+                f"【{c['subtype'] or '未標示分型'}】\n{c[key]}" for c in classes if c[key])
+    return flat
+
+
 def parse_case_definitions(classification_text):
     """
     Parses '疾病分類' text to extract structured case definitions.
@@ -264,83 +433,35 @@ def parse_case_definitions(classification_text):
     """
     if not classification_text:
         return {}
-
-    definitions = {
-        'suspected_case': '',
-        'probable_case': '',
-        'confirmed_case': ''
-    }
-    
-    # Normalize for easier matching
-    text = normalize_text(classification_text)
-    
-    # We want to split by keywords but keep the content.
-    # Keywords: 可能病例, 極可能病例, 確定病例
-    # Usually preceded by (一), (二) etc.
-    
-    # Strategy: Find all indices of these keywords
-    # Map keyword -> "suspected_case", etc.
-    key_map = {
-        "極可能病例": "probable_case", # Must check "極可能" before "可能" to avoid partial match if we regex naively
-        "可能病例": "suspected_case",
-        "確定病例": "confirmed_case"
-    }
-    
-    # We can iterate through the lines and see if a line STARTS with one of these (ignoring numbering)
-    lines = text.split('\n')
-    current_key = None
-    buffer = []
-    
-    # Pattern: ^\s*(\(.*\)|[0-9]+\.|[一二三四]+\、)?\s*(keyword)\s*[:：]?
-    # Matches: "(一) 可能病例:", "1. 確定病例", "確定病例："
-    pattern = re.compile(r'^\s*(?:[\(（][一二三四0-9]+[\)）]|[0-9]+\.|[一二三四]\、)?\s*(極可能病例|可能病例|確定病例)\s*[:：]?')
-    
-    for line in lines:
-        line = line.strip()
-        match = pattern.match(line)
-        if match:
-            # We found a new header
-            found_keyword = match.group(1)
-            
-            # Save previous buffer
-            if current_key:
-                definitions[current_key] = "\n".join(buffer).strip()
-            
-            # Start new section
-            current_key = key_map.get(found_keyword)
-            # Add the rest of the line (after the header) to buffer?
-            # e.g. "(一) 可能病例: some text..." -> "some text..."
-            # Or keep the whole line? User probably wants the content.
-            # Usually the header line implies the title, we can strip it or keep it.
-            # If we want structured data PROBABLY we strip the header title "可能病例".
-            
-            # Let's remove the header part from the line
-            # match.end() gives end of match
-            content_part = line[match.end():].strip()
-            buffer = [content_part] if content_part else []
-            
-        elif current_key:
-            buffer.append(line)
-            
-    # Save last buffer
-    if current_key:
-        definitions[current_key] = "\n".join(buffer).strip()
-
-    return definitions
+    return flatten_classification(parse_case_classification(classification_text)[1])
 
 
-def build_record(content):
+# Documents that print no English name at all. Keyed by the CDC listing name.
+ENGLISH_NAME_FALLBACK = {
+    "新型A型流感": "Novel Influenza A Virus Infections",
+    "球黴菌症": "Coccidioidomycosis",
+}
+
+# Bump whenever parsing output changes: scraper.py then re-parses every stored
+# record from its saved `content`, even though the PDF hash is unchanged.
+PARSER_VERSION = 2
+
+
+def build_record(content, name=None):
     """
     Turn raw extracted PDF text into the full structured field set for a case
-    definition: the parsed sections (incl. cleaned structured suspected/probable/
-    confirmed_case) plus english_name.
+    definition: the parsed sections, the structured classification, english_name
+    and revision_date.
 
     This is the SINGLE parse path shared by the daily scraper (scraper.main) and
     the offline reprocessor (data_parser.main), so english_name and the sections
     can never drift apart again. Pure: no network / file IO.
     """
     fields = parse_disease_content(content)  # normalises + cleans internally
-    fields["english_name"] = extract_english_name(normalize_text(content))
+    fields["english_name"] = (extract_english_name(normalize_text(content))
+                              or ENGLISH_NAME_FALLBACK.get(name, ""))
+    fields["revision_date"] = extract_revision_date(content)
+    fields["parser_version"] = PARSER_VERSION
     return fields
 
 
@@ -392,7 +513,7 @@ def main():
             continue
             
         # Parse (single shared path: sections + case defs + english_name)
-        parsed = build_record(text)
+        parsed = build_record(text, disease_name)
         english_name = parsed["english_name"]
 
         # Check if parsing found anything
