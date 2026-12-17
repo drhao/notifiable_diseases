@@ -1,8 +1,9 @@
 # Scraper Status Report
-**Execution Time:** 2026-12-16 19:45
+**Execution Time:** 2026-12-17 08:43
 
 ## 📢 Latest PDF Updates
-*No updates detected in this run.*
+The following disease definitions were updated in this run:  
+- **新型A型流感**
 
 ## Summary
 - **Total Diseases Found:** 74
@@ -77,7 +78,7 @@
 | 鉤端螺旋體病 | ✅ Success | 第四類 | - |
 | 兔熱病 | ✅ Success | 第四類 | - |
 | 疱疹B病毒感染症 | ✅ Success | 第四類 | - |
-| 新型A型流感 | ✅ Success | 第五類 | - |
+| 新型A型流感 | ✅ 💡 Updated Success | 第五類 | - |
 | 黃熱病 | ✅ Success | 第五類 | - |
 | 裂谷熱 | ✅ Success | 第五類 | - |
 | 中東呼吸症候群冠狀病毒感染症 | ✅ Success | 第五類 | - |
