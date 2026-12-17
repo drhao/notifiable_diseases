@@ -84,8 +84,8 @@ def test_parse_disease_content_header_colon_suffix():
 
 
 def test_parse_disease_content_multiline_section_preserved():
-    out = parse_disease_content("一、臨床條件\nline1\nline2\nline3")
-    assert out["臨床條件"] == "line1\nline2\nline3"
+    out = parse_disease_content("一、臨床條件\n發燒。\n咳嗽。\n（一） 皮疹")
+    assert out["臨床條件"] == "發燒。\n咳嗽。\n（一） 皮疹"
 
 
 def test_parse_disease_content_unknown_heading_stays_as_content():

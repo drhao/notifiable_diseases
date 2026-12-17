@@ -75,6 +75,7 @@ def normalize_text(text):
         ')': '）'
     })
     text = text.translate(punct_map)
+    text = re.sub(r'(https?)：//', r'\1://', text)  # keep URLs usable
 
     # Handle quadruple-repeated chars from some PDF extractions
     text = deduplicate_chars(text, 4)
@@ -135,6 +136,72 @@ def clean_section_text(text, bare_page_numbers=False):
         if is_noise_line(line, bare_page_numbers):
             continue
         out.append(line)
+    return '\n'.join(out).strip()
+
+
+# --- Re-joining lines that the PDF layout broke mid-sentence ----------------
+
+_CJK = r'\u3000-\u303f\u4e00-\u9fff\uff00-\uffef'
+# A line starting with one of these opens a new item...
+_ITEM_START = re.compile(
+    r'^(?:[（(][一二三四五六七八九十0-9]{1,3}[）)]|\d{1,2}\s*[.、](?!\d)|[一二三四五六七八九十]{1,3}\s*、'
+    r'|[A-Za-z][.、)）]\s*[\u4e00-\u9fff]|[※*＊●•◆■□]|[-–]\s|備?註\s*\d*\s*[：:]|NA\b|【)')
+# ...unless it is a wrapped cross-reference: "第\n（一）項", "、\n（二）、（四）", "陽性\n※1。"
+_WRAPPED_REFERENCE = re.compile(r'^(?:[（(][一二三四五六七八九十0-9]{1,3}[）)](?:\s*[項、，。]|[之或及與])|※\s*\d+\s*。)')
+_CRITERIA_INTRO = re.compile(r'^(?:同時)?(?:具有|具備|符合)(?:以下|下列)')
+_LABEL_START = re.compile(r'^[\u4e00-\u9fff]{2,8}：')
+
+
+def _visual_width(line):
+    """CJK characters print twice as wide as Latin ones."""
+    return sum(2 if re.match('[' + _CJK + ']', ch) else 1 for ch in line)
+
+
+def _continues(prev, line, width):
+    """True if `line` is the rest of the sentence that `prev` started."""
+    if prev.endswith(('第', '、')):
+        return True
+    if _WRAPPED_REFERENCE.match(line) and not prev.endswith(('。', '；', '：', '？', '！')):
+        return True
+    if (_ITEM_START.match(line) or prev.endswith(('。', '：', '？', '！')) or prev == 'NA'
+            or re.match(r'^【.*】$', prev)):
+        return False
+    header = _CASE_HEADER.match(prev)
+    if header and header.end() == len(prev):       # "（一） 可能病例" without a colon
+        return False
+    if prev.count('（') > prev.count('）'):         # still inside a parenthesis
+        return True
+    if _CRITERIA_INTRO.match(line) and not prev.endswith(('且', '並', '及', '與', '或', '，')):
+        return False
+    # A short line followed by "警示徵象：..." ended early on purpose.
+    return not (_visual_width(prev) < width * 0.85 and _LABEL_START.match(line))
+
+
+def tidy_spacing(text):
+    """Undo justified letter-spacing: '素 免 疫 分 析 法 （ EIA ）' -> '素免疫分析法（EIA）'."""
+    def squeeze(match):
+        return re.sub(r'(?<=[' + _CJK + r']) (?=\S)|(?<=\S) (?=[' + _CJK + r'])', '', match.group(0))
+    return re.sub(r'(?:[' + _CJK + r'] ){3,}(?:[A-Za-z0-9/-]+ (?:[' + _CJK + r'] ?)+)*[' + _CJK + r']?', squeeze, text)
+
+
+def join_wrapped_lines(text):
+    """
+    Undo the hard line breaks a PDF puts in the middle of sentences, keeping
+    real ones (list items, headings, paragraphs ending in 。). Only whitespace
+    is ever added or removed. Pure and idempotent.
+    """
+    lines = [tidy_spacing(l.strip()) for l in (text or "").split('\n')]
+    width = max(map(_visual_width, lines), default=0)
+    out = []
+    prev = ""     # last source line (its own width decides, not the joined one)
+    for line in lines:
+        if out and prev and line and _continues(prev, line, width):
+            ascii_seam = (re.match(r'[A-Za-z0-9(]', line) and re.search(r'[A-Za-z0-9.,;)]$', out[-1])
+                          and '://' not in out[-1].split()[-1])
+            out[-1] += (' ' if ascii_seam else '') + line
+        else:
+            out.append(line)
+        prev = line
     return '\n'.join(out).strip()
 
 
@@ -257,6 +324,15 @@ def parse_disease_content(content):
 
     # Structured classification: the full list, plus the flat fields.
     note, classes = parse_case_classification(sections["疾病分類"])
+    # Join wrapped lines last: everything above works on the original lines.
+    for key in sections:
+        # A flattened sampling table has no sentences to repair.
+        if key != "檢體採檢送驗事項" or not re.search(r'採檢\s*(?:項目|目的)', sections[key]):
+            sections[key] = join_wrapped_lines(sections[key])
+    note = join_wrapped_lines(note)
+    for entry in classes:
+        for key in CASE_KEYS.values():
+            entry[key] = join_wrapped_lines(entry[key])
     if classes:
         sections.update(flatten_classification(classes))
         sections["case_classification"] = classes
@@ -444,7 +520,7 @@ ENGLISH_NAME_FALLBACK = {
 
 # Bump whenever parsing output changes: scraper.py then re-parses every stored
 # record from its saved `content`, even though the PDF hash is unchanged.
-PARSER_VERSION = 2
+PARSER_VERSION = 3
 
 
 def build_record(content, name=None):

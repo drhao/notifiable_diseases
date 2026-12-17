@@ -17,6 +17,7 @@
 * `manual_scraper.py` / `build_manuals_dashboard.py`: 負責「防治工作手冊」的爬蟲與靜態頁面生成 (`manuals.html`)。
 * `cdc_common.py`: 共用的下載核心 —— 統一的 `requests.Session`（含 User-Agent 與自動 retry/backoff）以及 PDF 下載 → sha256 雜湊比對 → `pdfplumber` 文字擷取流程。
 * `pdf_fetcher.py` / `data_parser.py`: 病例定義頁面的連結抓取與正則表示式解析腳本。
+* `sampling_tables.py`: 將「檢體採檢送驗事項」表格擷取為結構化欄列（`sampling_tables`）。
 * `diseases.json` / `disease_manuals.json`: 本專案儲存所有已結構化及含有差異註記 (diff) 的原始 JSON 資料。
 * `.github/workflows/daily-scraper.yml`: GitHub Actions 自動執行腳本。
 

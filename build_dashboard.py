@@ -162,6 +162,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             padding-top: 6px;
             border-top: 1px solid #e5e7eb;
         }
+        /* Sampling table, shown in a dialog (resets the main table's rules) */
+        #samplingDialog { margin: auto; width: min(1200px, 94vw); max-height: 88vh; padding: 0; border: 1px solid var(--border-color); border-radius: 8px; }
+        #samplingDialog .dialog-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: #fff; border-bottom: 1px solid var(--border-color); }
+        #samplingDialog .dialog-body { padding: 1rem; overflow-x: auto; }
+        .sampling-table { min-width: 900px; border-collapse: collapse; margin-bottom: 1rem; }
+        .sampling-table thead { position: static; }
+        .sampling-table th, .sampling-table td,
+        .sampling-table th:first-child, .sampling-table td:first-child {
+            position: static; width: auto; min-width: 4.5em; padding: 0.5rem 0.6rem; border: 1px solid var(--border-color);
+            font-size: 0.82rem; white-space: pre-line; vertical-align: top;
+        }
+        .sampling-btn { display: block; margin-top: 0.5rem; padding: 0.3rem 0.6rem; font-size: 0.8rem; background: #fff; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; }
         .cell-content.expanded {
             max-height: none;
         }
@@ -350,6 +362,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </table>
     </div>
 
+    <dialog id="samplingDialog" aria-labelledby="samplingTitle">
+        <div class="dialog-head">
+            <strong id="samplingTitle"></strong>
+            <form method="dialog"><button class="nav-btn">關閉</button></form>
+        </div>
+        <div class="dialog-body" id="samplingBody"></div>
+    </dialog>
+
     <!-- About Modal -->
     <div id="aboutModal" class="modal-overlay">
         <div class="modal">
@@ -430,6 +450,53 @@ __SECURITY_JS__
             banner.innerHTML = html;
         }
 
+        // --- 檢體採檢送驗事項 ---
+        function samplingSummary(d) {
+            const lines = [];
+            (d.sampling_tables || []).slice(0, 1).forEach(t => {
+                // 採檢項目 is the specimen, unless the template has a 檢體種類 column
+                const kind = t.columns.findIndex(c => /^(檢體|採檢)種類/.test(c));
+                const specimen = kind >= 0 ? kind : t.columns.findIndex(c => c === '採檢項目');
+                const timing = t.columns.findIndex(c => /^採檢時/.test(c));
+                t.rows.forEach(r => {
+                    const when = timing >= 0 ? r[timing] : '';
+                    const line = `<div style="margin-bottom:6px"><strong>${esc(r[specimen])}</strong>${when ? `<br>${esc(when)}` : ''}</div>`;
+                    if (!lines.includes(line)) lines.push(line);
+                });
+            });
+            if (!lines.length) {
+                // No table: most of these just refer to the sampling manual
+                const text = d.sampling_tables ? d["檢體採檢送驗事項"] : '';
+                return text ? `<div class="cell-content" style="min-width:180px; overflow-wrap:anywhere">${esc(text)}</div>` : '';
+            }
+            return `<div class="cell-content" style="min-width:180px">${lines.join('')}</div>
+                <button class="toggle-btn" onclick="toggle(this)" style="display:none">Show More</button>
+                <button class="sampling-btn" data-name="${esc(d.name)}" onclick="showSampling(this.dataset.name)">完整採檢表</button>`;
+        }
+
+        // Rows repeat merged cells; merge equal neighbours again for reading.
+        function samplingTable(t) {
+            let html = `<table class="sampling-table"><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+            t.rows.forEach((row, i) => {
+                html += '<tr>';
+                row.forEach((cell, j) => {
+                    if (i > 0 && t.rows[i - 1][j] === cell) return;
+                    let span = 1;
+                    while (i + span < t.rows.length && t.rows[i + span][j] === cell) span++;
+                    html += `<td rowspan="${span}">${esc(cell)}</td>`;
+                });
+                html += '</tr>';
+            });
+            return html + '</tbody></table>';
+        }
+
+        function showSampling(name) {
+            const d = DATA.find(x => x.name === name);
+            document.getElementById('samplingTitle').textContent = `${name}　檢體採檢送驗事項`;
+            document.getElementById('samplingBody').innerHTML = d.sampling_tables.map(samplingTable).join('');
+            document.getElementById('samplingDialog').showModal();
+        }
+
         function render(filter = '') {
             tbody.innerHTML = '';
             catNav.innerHTML = '';
@@ -494,9 +561,9 @@ __SECURITY_JS__
                 </td>`;
                 
                 COLS.forEach(key => {
-                    // For 檢體採檢送驗事項, show PDF link instead of content
+                    // Specimens and timing here; the full table opens in a dialog
                     if (key === "檢體採檢送驗事項") {
-                        html += `<td>
+                        html += `<td>${samplingSummary(d)}
                             <a href="${esc(safeUrl(d.url))}" target="_blank" class="pdf-link" style="opacity:1">詳見 PDF</a>
                         </td>`;
                     } else if (key === "疾病分類" && (d.suspected_case || d.probable_case || d.confirmed_case)) {

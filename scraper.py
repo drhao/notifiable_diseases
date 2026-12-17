@@ -9,6 +9,7 @@ import html
 import logging
 
 from pdf_fetcher import fetch_disease_links, get_actual_pdf_url, download_and_extract_pdf
+from sampling_tables import TABLES_VERSION, extract_sampling_tables
 from data_parser import PARSER_VERSION, build_record, clean_section_text
 from cdc_common import write_csv, write_json, setup_logging
 
@@ -153,6 +154,24 @@ def upgrade_record(record):
     return True
 
 
+def refresh_sampling_tables(record, path):
+    """
+    (Re-)extract the structured sampling tables unless the record already has
+    those of the current TABLES_VERSION. They need the document's geometry, so
+    unlike upgrade_record this cannot work from `content`. Never fatal: on an
+    error the record is left as it was and retried on the next run.
+    """
+    if record.get("tables_version") == TABLES_VERSION:
+        return False
+    try:
+        record["sampling_tables"] = extract_sampling_tables(path)
+    except Exception as e:
+        logger.warning("Could not read the sampling tables of %s: %s", record.get("name"), e)
+        return False
+    record["tables_version"] = TABLES_VERSION
+    return True
+
+
 def main():
     setup_logging()
     try:
@@ -211,6 +230,7 @@ def main():
             old_disease['actual_pdf_url'] = actual_pdf_url
             if 'last_pdf_update' not in old_disease:
                 old_disease['last_pdf_update'] = now_date_str
+            refresh_sampling_tables(old_disease, pdf_path)
             results.append(old_disease)
             record['status'] = 'Success'
             status_records.append(record)
@@ -240,6 +260,7 @@ def main():
             status_records.append(record)
             continue
         disease.update(structured_fields)
+        refresh_sampling_tables(disease, pdf_path)
         
         if old_disease:
             changed = changed_fields(old_disease, disease)

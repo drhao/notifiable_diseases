@@ -89,6 +89,14 @@ def quality_issues(rec):
         if any(_TABLE_HEADER.search(l) for l in lines):
             issues.append(f"{key} contains the sampling table")
 
+    # Records get sampling_tables on their first run after the feature shipped
+    if "sampling_tables" in rec:
+        tables = rec["sampling_tables"]
+        if not tables and _TABLE_HEADER.search(rec.get("檢體採檢送驗事項") or ""):
+            issues.append("檢體採檢送驗事項 has a table that was not structured")
+        if any(len(row) != len(t["columns"]) for t in tables for row in t["rows"]):
+            issues.append("sampling_tables has a row that does not match its columns")
+
     expected = count_case_headers(rec.get("疾病分類"))
     found = sum(1 for c in rec.get("case_classification") or []
                 for k in CASE_STRUCT if _nonempty(c.get(k)))

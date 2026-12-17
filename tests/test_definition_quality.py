@@ -79,9 +79,9 @@ def test_dates_and_numbers_inside_criteria_are_kept():
 
 
 def test_bare_numbers_survive_in_the_sampling_table():
-    s = parse_disease_content("四、 通報定義\n符合臨床條件。\n1\n六、 檢體採檢送驗事項\n血清\n3\nmL")
+    s = parse_disease_content("四、 通報定義\n符合臨床條件。\n1\n六、 檢體採檢送驗事項\n採檢項目 採檢目的\n血清\n3\nmL")
     assert s["通報定義"] == "符合臨床條件。"
-    assert s["檢體採檢送驗事項"] == "血清\n3\nmL"
+    assert s["檢體採檢送驗事項"] == "採檢項目 採檢目的\n血清\n3\nmL"
 
 
 # --- section boundaries -----------------------------------------------------

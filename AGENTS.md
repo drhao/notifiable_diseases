@@ -107,6 +107,7 @@ verbatim. Consequence below in §6.
 | `pdf_fetcher.py` | discover disease links + resolve/download PDFs (case defs) | network |
 | `scraper.py` | **daily entry** for case definitions; `diff_texts()`; status report | orchestration |
 | `data_parser.py` | all case-definition text parsing + `clean_section_text` | **pure** |
+| `sampling_tables.py` | 檢體採檢送驗事項 tables → `sampling_tables: [{columns, rows}]`, from PDF/.docx geometry | pure core (`stitch`, `clean_cell`) |
 | `manual_scraper.py` | **daily entry** for manuals; listing pagination; `parse_manual_text` | mixed |
 | `dashboard_common.py` | `SECURITY_JS` + `embed_json` (shared by both dashboards) | pure |
 | `build_dashboard.py` / `build_manuals_dashboard.py` | render the two dashboards | pure-ish |
@@ -141,6 +142,13 @@ verbatim. Consequence below in §6.
   parsing for unchanged PDFs, so `scraper.upgrade_record()` re-parses every stored record from its
   saved `content` once per version. Forget the bump and existing records keep the *old* parse.
   Manuals have no such mechanism (they store no raw text).
+- **Changed `sampling_tables.py`? Bump `TABLES_VERSION`.** Tables need the document itself, not
+  `content`, so `scraper.refresh_sampling_tables()` re-reads the freshly downloaded file once per
+  version, even when its hash matched.
+- **Underlines look like table rules.** pdfplumber splits cells at underlined text (庫賈氏病,
+  流行性腦脊髓膜炎); `_without_underlines` keeps only rules that meet a vertical rule at both ends.
+- **Line joining runs last.** Section and case-class parsing depend on the original lines, so
+  `join_wrapped_lines` is applied to the finished fields. `content` stays raw.
 - **`re.sub` interprets backslashes in the replacement string.** Building JS `\uXXXX` escapes via
   `re.sub` silently halved the backslashes and produced no-op escapes. Use `str.replace` or a
   backslash constant (`bs = "\\"`) for escape-generation, and *test the actual output bytes*.
@@ -246,10 +254,9 @@ verbatim. Consequence below in §6.
 - GitHub often starts the `0 10 * * *` schedule 11–21 h late.
 
 **Parser quality (deferred, higher risk — see git history "Strip PDF footer/form noise"):**
-1. Table-structured content (e.g. 採檢時程表) is mangled by column-wise PDF text extraction; would
-   need `pdfplumber.extract_tables()` for those specific sections.
-2. Chinese sentences are hard-wrapped mid-sentence (`\n` inside a sentence); could be re-joined
-   conservatively (only lines not ending in punctuation / list markers) with tests.
+Both original items are done for case definitions: sampling tables are structured
+(`sampling_tables.py`) and wrapped sentences are re-joined (`data_parser.join_wrapped_lines`).
+The manuals (`manual_scraper.py`) have neither.
 
 **Features not yet built:**
 - **C2 版本歷史頁** — a per-disease change timeline. Now unblocked: data stays in git (see §7), so
