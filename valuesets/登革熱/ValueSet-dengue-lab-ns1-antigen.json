@@ -1,0 +1,95 @@
+{
+  "resourceType": "ValueSet",
+  "id": "dengue-lab-ns1-antigen",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-sourceReference",
+      "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+    },
+    {
+      "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/definition-source",
+      "extension": [
+        {
+          "url": "disease",
+          "valueString": "登革熱"
+        },
+        {
+          "url": "section",
+          "valueString": "檢驗條件"
+        },
+        {
+          "url": "clause",
+          "valueString": "（三） 血清學抗原（指登革病毒的非結構蛋白 non-structural protein\n1，簡稱 NS1）檢測陽性。"
+        },
+        {
+          "url": "sourcePage",
+          "valueUri": "https://www.cdc.gov.tw/File/Get/V2K1Jcudq7IWXrq_zUGYZQ"
+        },
+        {
+          "url": "sourcePdf",
+          "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+        },
+        {
+          "url": "pdfHash",
+          "valueString": "sha256:2bce1b168a4c37249711b26b86fbe7ccb7d41e4fbbbff0b6deca00b01612bc02"
+        },
+        {
+          "url": "pdfUpdated",
+          "valueDate": "2026-05-15"
+        },
+        {
+          "url": "terminologyServer",
+          "valueUri": "https://tx.fhir.org/r4"
+        }
+      ]
+    }
+  ],
+  "url": "https://drhao.github.io/notifiable_diseases/fhir/ValueSet/dengue-lab-ns1-antigen",
+  "version": "0.1.0",
+  "name": "DengueLabNs1Antigen",
+  "title": "登革熱檢驗條件（三）：NS1 抗原（檢驗項目）",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-16",
+  "description": "登革熱病例定義「檢驗條件」條文對應之代碼草稿，由 definition-to-valueset skill 產生，尚待人工審核。",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "concept": [
+          {
+            "code": "91064-6",
+            "display": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "NS1"
+              }
+            ]
+          },
+          {
+            "code": "75377-2",
+            "display": "Dengue virus NS1 Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "NS1"
+              }
+            ]
+          },
+          {
+            "code": "101206-1",
+            "display": "Dengue virus NS1 Ag [Units/volume] in Serum or Plasma by Immunoassay",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "NS1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

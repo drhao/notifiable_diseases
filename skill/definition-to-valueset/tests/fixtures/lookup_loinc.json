@@ -1,0 +1,546 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "name",
+      "valueString": "LOINC"
+    },
+    {
+      "name": "code",
+      "valueCode": "91064-6"
+    },
+    {
+      "name": "system",
+      "valueUri": "http://loinc.org"
+    },
+    {
+      "name": "version",
+      "valueString": "2.83"
+    },
+    {
+      "name": "display",
+      "valueString": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay"
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "inactive"
+        },
+        {
+          "name": "value",
+          "valueBoolean": false
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/hl7TermMaintInfra",
+            "code": "preferredForLanguage",
+            "display": "Preferred For Language"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue virus NS1 Ag [Presence] in Serum or Plasma by Immunoassay"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "cs-CZ"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Virus horečky dengue NS1 Ag [Přítomnost], systém: Sérum/plazma, metoda: Imunoanalýza"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "de-DE"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue-Virus NS1 Antigen [Nachweis] in Serum oder Plasma mittels Immunoassay"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "es-MX"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Virus del dengue NS1 Ag: Suero o Plasma : Punto temporal: Presencia o umbral: Ordinal: Inmunoensayo"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "fr-FR"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue virus NS1 Ag [Présence/Seuil] Sérum/Plasma ; Qualitatif ; Immunoanalyse"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "nl-NL"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue virus NS1 Ag [aanwezigheid] in serum of plasma d.m.v. immunoassay"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "SHORTNAME",
+            "display": "SHORTNAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "DENV NS1 Ag SerPl Ql IA"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "ConsumerName",
+            "display": "ConsumerName"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue virus NS1 antigen, Blood"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "CLASS"
+        },
+        {
+          "name": "value",
+          "valueString": "MICRO"
+        },
+        {
+          "name": "partCode",
+          "valueCode": "LP7819-8"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "COMPONENT"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP185377-1"
+        },
+        {
+          "name": "description",
+          "valueString": "Dengue virus NS1 Ag"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "PROPERTY"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP217195-9"
+        },
+        {
+          "name": "description",
+          "valueString": "PrThr"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "TIME_ASPCT"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP6960-1"
+        },
+        {
+          "name": "description",
+          "valueString": "Pt"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "SYSTEM"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP7576-4"
+        },
+        {
+          "name": "description",
+          "valueString": "Ser/Plas"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "SCALE_TYP"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP7751-3"
+        },
+        {
+          "name": "description",
+          "valueString": "Ord"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "METHOD_TYP"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP217197-5"
+        },
+        {
+          "name": "description",
+          "valueString": "IA"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "AnswerList"
+        },
+        {
+          "name": "value",
+          "valueCode": "LL1937-3"
+        },
+        {
+          "name": "description",
+          "valueString": "Present|Absent"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "parent"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP248770-2"
+        },
+        {
+          "name": "description",
+          "valueString": "Lab terms not yet categorized"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "CLASSTYPE"
+        },
+        {
+          "name": "value",
+          "valueString": "1"
+        },
+        {
+          "name": "description",
+          "valueString": "Laboratory class"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "ORDER_OBS"
+        },
+        {
+          "name": "value",
+          "valueString": "Both"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "STATUS"
+        },
+        {
+          "name": "value",
+          "valueString": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Antigen; Antigens; Breakbone fever; Dengue fever; Denv; DENV NS1; EIA; ELFA; ELISA; Enzyme immunoassay; Flavivirus; IAA; ID; Infectious Disease; InfectiousDisease; MEIA; Microbiology; NS1; Ordinal; Pl; Plasma; Plsm; Point in time; PR; QL; Qual; Qualitative; Random; Screen; SerP; SerPl; SerPlas; Serum; Serum or plasma; SR; SUDS"
+        },
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "IA MICRO Ord PrThr Pt Αντιγόνο Ιός Ιός δάγγειου πυρετού Ιός δάγγειου πυρετού NS1 Ορός Ορός/Πλάσμα Πλάσμα"
+        },
+        {
+          "name": "language",
+          "valueCode": "el-GR"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Immunoassay Microbiologia Plasma Presenza o Soglia Punto nel tempo (episodio) Siero Siero o Plasma"
+        },
+        {
+          "name": "language",
+          "valueCode": "it-IT"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "antigeen IA"
+        },
+        {
+          "name": "language",
+          "valueCode": "nl-NL"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Antygen NS1 wirusa dengi NS1 wirusa dengi Wirus dengi"
+        },
+        {
+          "name": "language",
+          "valueCode": "pl-PL"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Antijen İmmünölçüm, immünoassay Mevcut"
+        },
+        {
+          "name": "language",
+          "valueCode": "tr-TR"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Ag DENV;地方性蔷薇疹热;登革热;登革病毒;黄病毒 传染毒;传染毒素;滤过性病原体;病毒类;过滤性病原体 依次型;分类顺序型;定性的;序数型（或称等级型）;性质上的;有序型;有序性分类应答;有序性分类结果;秩次型;等级型;筛查;顺序型 免疫测定;免疫分析法;免疫检定法;免疫检定;免疫试验;酶免疫测定法;酶免疫测定;酶免疫分析法;酶免疫检定法;酶免疫检定;酶免疫试验 存在情况;存在;存在与否;是否存在;阈值;界值;界限;阀值;临界值;存在情况（存在、存在与否、是否存在）或阈值（界值、界限、阀值、临界值） 微生物学;微生物学试验;微生物学试验（培养、DNA、抗原及抗体） 时刻;随机;随意;瞬间 登革病毒（DENV） NS1 血清或血浆"
+        },
+        {
+          "name": "language",
+          "valueCode": "zh-CN"
+        }
+      ]
+    },
+    {
+      "name": "used-supplement",
+      "valueCanonical": "https://terminology.dhp.uz/fhir/CodeSystem/loinc-supplement-uz|2.82"
+    }
+  ]
+}

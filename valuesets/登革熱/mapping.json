@@ -1,0 +1,455 @@
+{
+  "disease": "登革熱",
+  "valuesets": [
+    {
+      "id": "dengue-clinical-fever",
+      "name": "DengueClinicalFever",
+      "title": "登革熱臨床條件：發燒",
+      "section": "臨床條件",
+      "clause": "突發發燒",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "386661006",
+          "term": "發燒"
+        }
+      ],
+      "note": "「突發」未編碼，見 review.md R1。"
+    },
+    {
+      "id": "dengue-clinical-pain",
+      "name": "DengueClinicalPain",
+      "title": "登革熱臨床條件（一）：頭痛／後眼窩痛／肌肉痛／關節痛／骨頭痛",
+      "section": "臨床條件",
+      "clause": "（一） 頭痛/後眼窩痛/肌肉痛/關節痛/骨頭痛",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "25064002",
+          "term": "頭痛"
+        },
+        {
+          "code": "1373822008",
+          "term": "後眼窩痛"
+        },
+        {
+          "code": "68962001",
+          "term": "肌肉痛"
+        },
+        {
+          "code": "57676002",
+          "term": "關節痛"
+        },
+        {
+          "code": "12584003",
+          "term": "骨頭痛"
+        }
+      ]
+    },
+    {
+      "id": "dengue-clinical-rash",
+      "name": "DengueClinicalRash",
+      "title": "登革熱臨床條件（二）：出疹",
+      "section": "臨床條件",
+      "clause": "（二） 出疹",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "271807003",
+          "term": "出疹"
+        }
+      ]
+    },
+    {
+      "id": "dengue-clinical-leukopenia",
+      "name": "DengueClinicalLeukopenia",
+      "title": "登革熱臨床條件（三）：白血球減少",
+      "section": "臨床條件",
+      "clause": "（三） 白血球減少（leukopenia）",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "84828003",
+          "term": "白血球減少"
+        }
+      ],
+      "note": "條文未給數值門檻，見 review.md R2。"
+    },
+    {
+      "id": "dengue-clinical-nausea-vomiting",
+      "name": "DengueClinicalNauseaVomiting",
+      "title": "登革熱臨床條件（四）：噁心／嘔吐",
+      "section": "臨床條件",
+      "clause": "（四） 噁心/嘔吐",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "422587007",
+          "term": "噁心"
+        },
+        {
+          "code": "422400008",
+          "term": "嘔吐"
+        },
+        {
+          "code": "16932000",
+          "term": "噁心/嘔吐"
+        }
+      ]
+    },
+    {
+      "id": "dengue-clinical-tourniquet-positive",
+      "name": "DengueClinicalTourniquetPositive",
+      "title": "登革熱臨床條件（五）：血壓帶試驗陽性",
+      "section": "臨床條件",
+      "clause": "（五） 血壓帶試驗陽性",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "846603004",
+          "term": "血壓帶試驗陽性"
+        }
+      ]
+    },
+    {
+      "id": "dengue-warning-abdominal-pain-tenderness",
+      "name": "DengueWarningAbdominalPainTenderness",
+      "title": "登革熱警示徵象 1：腹部疼痛／壓痛",
+      "section": "臨床條件",
+      "clause": "1.腹部疼痛及壓痛",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "21522001",
+          "term": "腹部疼痛"
+        },
+        {
+          "code": "43478001",
+          "term": "壓痛"
+        }
+      ],
+      "note": "條文為「及」，經確認採任一即可（OR），見 review.md R3。"
+    },
+    {
+      "id": "dengue-warning-persistent-vomiting",
+      "name": "DengueWarningPersistentVomiting",
+      "title": "登革熱警示徵象 2：持續性嘔吐",
+      "section": "臨床條件",
+      "clause": "2.持續性嘔吐",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "196746003",
+          "term": "持續性嘔吐"
+        }
+      ]
+    },
+    {
+      "id": "dengue-warning-fluid-accumulation",
+      "name": "DengueWarningFluidAccumulation",
+      "title": "登革熱警示徵象 3：臨床上體液蓄積",
+      "section": "臨床條件",
+      "clause": "3.臨床上體液蓄積（腹水、胸水...）",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "389026000",
+          "term": "腹水"
+        },
+        {
+          "code": "60046008",
+          "term": "胸水"
+        }
+      ],
+      "note": "條文以「...」開放列舉，僅收錄明列的腹水、胸水，見 review.md R4。"
+    },
+    {
+      "id": "dengue-warning-lethargy-restlessness",
+      "name": "DengueWarningLethargyRestlessness",
+      "title": "登革熱警示徵象 5：嗜睡／躁動不安",
+      "section": "臨床條件",
+      "clause": "5.嗜睡/躁動不安",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "214264003",
+          "term": "嗜睡"
+        },
+        {
+          "code": "271782001",
+          "term": "嗜睡"
+        },
+        {
+          "code": "162221009",
+          "term": "躁動不安"
+        },
+        {
+          "code": "274647009",
+          "term": "躁動不安"
+        }
+      ],
+      "note": "嗜睡與躁動的對應概念取捨見 review.md R6。"
+    },
+    {
+      "id": "dengue-warning-hepatomegaly",
+      "name": "DengueWarningHepatomegaly",
+      "title": "登革熱警示徵象 6：肝臟腫大",
+      "section": "臨床條件",
+      "clause": "6.肝臟腫大超出肋骨下緣 2 公分",
+      "system": "snomed",
+      "concepts": [
+        {
+          "code": "80515008",
+          "term": "肝臟腫大"
+        }
+      ],
+      "note": "「超出肋骨下緣 2 公分」為量測門檻，寫在 logic.json，見 review.md R7。"
+    },
+    {
+      "id": "dengue-lab-virus-culture",
+      "name": "DengueLabVirusCulture",
+      "title": "登革熱檢驗條件（一）：病毒分離鑑定（檢驗項目）",
+      "section": "檢驗條件",
+      "clause": "（一） 臨床檢體分離並鑑定出登革病毒。",
+      "system": "loinc",
+      "concepts": [
+        {
+          "code": "6584-7",
+          "term": "臨床檢體分離並鑑定"
+        },
+        {
+          "code": "5883-4",
+          "term": "臨床檢體分離並鑑定"
+        },
+        {
+          "code": "6608-4",
+          "term": "臨床檢體分離並鑑定"
+        }
+      ],
+      "note": "LOINC 無登革病毒專屬培養項目，此為通用病毒培養；結果須鑑定為登革病毒（見 logic.json 與 review.md R9）。"
+    },
+    {
+      "id": "dengue-lab-rna",
+      "name": "DengueLabRna",
+      "title": "登革熱檢驗條件（二）：核酸檢測（檢驗項目）",
+      "section": "檢驗條件",
+      "clause": "（二） 臨床檢體分子生物學核酸檢測陽性。",
+      "system": "loinc",
+      "concepts": [
+        {
+          "code": "7855-0",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "88189-6",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "108219-7",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "88188-8",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "94837-2",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "101304-4",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "60262-3",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "60420-7",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "60419-9",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "60418-1",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "82384-9",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "82383-1",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "88203-5",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "77958-7",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "94427-2",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "94426-4",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "81150-5",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "81151-3",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115176-0",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115186-9",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115181-0",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115179-4",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115178-6",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115182-8",
+          "term": "分子生物學核酸檢測"
+        },
+        {
+          "code": "115180-2",
+          "term": "分子生物學核酸檢測"
+        }
+      ],
+      "note": "條文為「臨床檢體」未限檢體別，故含血清／全血／腦脊髓液／尿液／羊水；範圍取捨見 review.md R10。"
+    },
+    {
+      "id": "dengue-lab-ns1-antigen",
+      "name": "DengueLabNs1Antigen",
+      "title": "登革熱檢驗條件（三）：NS1 抗原（檢驗項目）",
+      "section": "檢驗條件",
+      "clause": "（三） 血清學抗原（指登革病毒的非結構蛋白 non-structural protein\n1，簡稱 NS1）檢測陽性。",
+      "system": "loinc",
+      "concepts": [
+        {
+          "code": "91064-6",
+          "term": "NS1"
+        },
+        {
+          "code": "75377-2",
+          "term": "NS1"
+        },
+        {
+          "code": "101206-1",
+          "term": "NS1"
+        }
+      ]
+    },
+    {
+      "id": "dengue-lab-igm",
+      "name": "DengueLabIgm",
+      "title": "登革熱檢驗條件（四）（五）：IgM 抗體（檢驗項目）",
+      "section": "檢驗條件",
+      "clause": "（四） 急性期（或初次採檢）血清中，登革病毒特異性 IgM 或 IgG\n抗體為陽性者。",
+      "system": "loinc",
+      "concepts": [
+        {
+          "code": "25338-5",
+          "term": "IgM"
+        },
+        {
+          "code": "29663-2",
+          "term": "IgM"
+        },
+        {
+          "code": "25392-2",
+          "term": "IgM"
+        },
+        {
+          "code": "6812-2",
+          "term": "IgM"
+        },
+        {
+          "code": "23968-1",
+          "term": "IgM"
+        },
+        {
+          "code": "23992-1",
+          "term": "IgM"
+        },
+        {
+          "code": "104386-8",
+          "term": "IgM"
+        },
+        {
+          "code": "104387-6",
+          "term": "IgM"
+        }
+      ],
+      "note": "第四、五項共用；判讀（陽性／陽轉／≧4 倍上升）寫在 logic.json。"
+    },
+    {
+      "id": "dengue-lab-igg",
+      "name": "DengueLabIgg",
+      "title": "登革熱檢驗條件（四）（五）：IgG 抗體（檢驗項目）",
+      "section": "檢驗條件",
+      "clause": "（四） 急性期（或初次採檢）血清中，登革病毒特異性 IgM 或 IgG\n抗體為陽性者。",
+      "system": "loinc",
+      "concepts": [
+        {
+          "code": "29676-4",
+          "term": "IgG"
+        },
+        {
+          "code": "29661-6",
+          "term": "IgG"
+        },
+        {
+          "code": "100964-6",
+          "term": "IgG"
+        },
+        {
+          "code": "100965-3",
+          "term": "IgG"
+        },
+        {
+          "code": "6811-4",
+          "term": "IgG"
+        },
+        {
+          "code": "23958-2",
+          "term": "IgG"
+        },
+        {
+          "code": "23991-3",
+          "term": "IgG"
+        },
+        {
+          "code": "104383-5",
+          "term": "IgG"
+        },
+        {
+          "code": "104384-3",
+          "term": "IgG"
+        }
+      ],
+      "note": "第四、五項共用；判讀（陽性／陽轉／≧4 倍上升）寫在 logic.json。"
+    }
+  ]
+}

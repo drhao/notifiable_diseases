@@ -1,0 +1,95 @@
+{
+  "resourceType": "ValueSet",
+  "id": "dengue-lab-virus-culture",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-sourceReference",
+      "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+    },
+    {
+      "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/definition-source",
+      "extension": [
+        {
+          "url": "disease",
+          "valueString": "登革熱"
+        },
+        {
+          "url": "section",
+          "valueString": "檢驗條件"
+        },
+        {
+          "url": "clause",
+          "valueString": "（一） 臨床檢體分離並鑑定出登革病毒。"
+        },
+        {
+          "url": "sourcePage",
+          "valueUri": "https://www.cdc.gov.tw/File/Get/V2K1Jcudq7IWXrq_zUGYZQ"
+        },
+        {
+          "url": "sourcePdf",
+          "valueUri": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf"
+        },
+        {
+          "url": "pdfHash",
+          "valueString": "sha256:2bce1b168a4c37249711b26b86fbe7ccb7d41e4fbbbff0b6deca00b01612bc02"
+        },
+        {
+          "url": "pdfUpdated",
+          "valueDate": "2026-05-15"
+        },
+        {
+          "url": "terminologyServer",
+          "valueUri": "https://tx.fhir.org/r4"
+        }
+      ]
+    }
+  ],
+  "url": "https://drhao.github.io/notifiable_diseases/fhir/ValueSet/dengue-lab-virus-culture",
+  "version": "0.1.0",
+  "name": "DengueLabVirusCulture",
+  "title": "登革熱檢驗條件（一）：病毒分離鑑定（檢驗項目）",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-16",
+  "description": "登革熱病例定義「檢驗條件」條文對應之代碼草稿，由 definition-to-valueset skill 產生，尚待人工審核。 LOINC 無登革病毒專屬培養項目，此為通用病毒培養；結果須鑑定為登革病毒（見 logic.json 與 review.md R9）。",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "concept": [
+          {
+            "code": "6584-7",
+            "display": "Virus identified in Specimen by Culture",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "臨床檢體分離並鑑定"
+              }
+            ]
+          },
+          {
+            "code": "5883-4",
+            "display": "Virus identified in Blood by Culture",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "臨床檢體分離並鑑定"
+              }
+            ]
+          },
+          {
+            "code": "6608-4",
+            "display": "Virus identified in Isolate by Culture",
+            "extension": [
+              {
+                "url": "https://drhao.github.io/notifiable_diseases/fhir/StructureDefinition/source-term",
+                "valueString": "臨床檢體分離並鑑定"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{"resourceType":"Bundle","type":"collection","meta":{"tag":[{"display":"合成資料，非真實病人"}]},"entry":[
+ {"resource":{"resourceType":"Patient","id":"syn-001","gender":"male","birthDate":"1958-03-02"}},
+ {"resource":{"resourceType":"Encounter","class":{"code":"IMP","display":"住院"},"type":[{"coding":[{"display":"入住加護病房"}]}],"period":{"start":"2026-12-10"}}},
+ {"resource":{"resourceType":"Condition","code":{"text":"發燒"},"onsetDateTime":"2026-12-07"}},
+ {"resource":{"resourceType":"Condition","code":{"text":"咳嗽"},"onsetDateTime":"2026-12-07"}},
+ {"resource":{"resourceType":"Condition","code":{"text":"肺炎"},"onsetDateTime":"2026-12-10"}},
+ {"resource":{"resourceType":"Condition","code":{"text":"呼吸衰竭"},"onsetDateTime":"2026-12-10"}},
+ {"resource":{"resourceType":"Procedure","code":{"text":"使用呼吸器"},"performedDateTime":"2026-12-10"}},
+ {"resource":{"resourceType":"Observation","status":"final","code":{"text":"A 型流感病毒核酸檢測（呼吸道檢體）"},"valueCodeableConcept":{"text":"陽性"},"effectiveDateTime":"2026-12-10"}},
+ {"resource":{"resourceType":"Observation","status":"registered","code":{"text":"血液細菌培養"},"dataAbsentReason":{"text":"結果未出"},"effectiveDateTime":"2026-12-10"}}
+]}

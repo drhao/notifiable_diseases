@@ -1,0 +1,563 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "name",
+      "valueString": "LOINC"
+    },
+    {
+      "name": "code",
+      "valueCode": "6382-6"
+    },
+    {
+      "name": "system",
+      "valueUri": "http://loinc.org"
+    },
+    {
+      "name": "version",
+      "valueString": "2.83"
+    },
+    {
+      "name": "display",
+      "valueString": "Deprecated Dengue virus Ab in serum"
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "inactive"
+        },
+        {
+          "name": "value",
+          "valueBoolean": true
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/hl7TermMaintInfra",
+            "code": "preferredForLanguage",
+            "display": "Preferred For Language"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Deprecated Dengue virus Ab in serum"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Deprecated Dengue virus Ab in serum"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "cs-CZ"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Deprecated Virus horečky dengue Ab, systém: Sérum"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "es-MX"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Ab virus del dengue: Suero : Punto temporal: Concentración arbitraria: Ordinal Cuantitativo:"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "nl-NL"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LONG_COMMON_NAME",
+            "display": "LONG_COMMON_NAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Denguevirus As [eenheid/volume] in serum"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "SHORTNAME",
+            "display": "SHORTNAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Deprecated DENV Ab Ser"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "es-AR"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "SHORTNAME",
+            "display": "SHORTNAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "[anticuerpo anti - ] virus del dengue [Ac]:concentración arbitraria:punto en el tiempo:suero:ordinal o cuantitativo:"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "pt-BR"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "SHORTNAME",
+            "display": "SHORTNAME"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Deprecated DENV Ac Ser"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "ConsumerName",
+            "display": "ConsumerName"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Dengue virus antibody, Blood"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "CLASS"
+        },
+        {
+          "name": "value",
+          "valueString": "MICRO"
+        },
+        {
+          "name": "partCode",
+          "valueCode": "LP7819-8"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "COMPONENT"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP37906-2"
+        },
+        {
+          "name": "description",
+          "valueString": "Dengue virus Ab"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "PROPERTY"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP6773-8"
+        },
+        {
+          "name": "description",
+          "valueString": "ACnc"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "TIME_ASPCT"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP6960-1"
+        },
+        {
+          "name": "description",
+          "valueString": "Pt"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "SYSTEM"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP7567-3"
+        },
+        {
+          "name": "description",
+          "valueString": "Ser"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "SCALE_TYP"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP7752-1"
+        },
+        {
+          "name": "description",
+          "valueString": "OrdQn"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "parent"
+        },
+        {
+          "name": "value",
+          "valueCode": "LP248770-2"
+        },
+        {
+          "name": "description",
+          "valueString": "Lab terms not yet categorized"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "CLASSTYPE"
+        },
+        {
+          "name": "value",
+          "valueString": "1"
+        },
+        {
+          "name": "description",
+          "valueString": "Laboratory class"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "ORDER_OBS"
+        },
+        {
+          "name": "value",
+          "valueString": "Both"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "STATUS"
+        },
+        {
+          "name": "value",
+          "valueString": "DEPRECATED"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "ABS; Aby; Antby; Anti; Antibodies; Antibody; Arbitrary concentration; Autoantibodies; Autoantibody; Breakbone fever; Denv; Flavivirus; ID; Infectious Disease; InfectiousDisease; Microbiology; Point in time; Random; Serum; SR"
+        },
+        {
+          "name": "language",
+          "valueCode": "en-US"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "ACnc MICRO OrdQn Pt Αντίσωμα Ιός Ιός δάγγειου πυρετού Ορός"
+        },
+        {
+          "name": "language",
+          "valueCode": "el-GR"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Anticorps"
+        },
+        {
+          "name": "language",
+          "valueCode": "fr-BE"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "anticorpo Concentrazione Arbitraria Microbiologia Punto nel tempo (episodio) Siero"
+        },
+        {
+          "name": "language",
+          "valueCode": "it-IT"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "antistof; antilichaam"
+        },
+        {
+          "name": "language",
+          "valueCode": "nl-NL"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Przeciwciała do wirusa dengi Wirus dengi"
+        },
+        {
+          "name": "language",
+          "valueCode": "pl-PL"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "; DENV; Flavivirus; Breakbone fever; Arbitrary concentration; Point in time; Random; Serum; SR; Antibodies; Autoantibody; Antibody; Autoantibodies; Antby; Acy; Anti; Microbiology"
+        },
+        {
+          "name": "language",
+          "valueCode": "pt-BR"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Антитело Порядковый или Количественный Произвольная концентрация Сыворотка Точка во времени;Момент"
+        },
+        {
+          "name": "language",
+          "valueCode": "ru-RU"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Ak"
+        },
+        {
+          "name": "language",
+          "valueCode": "tr-TR"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "RELATEDNAMES2"
+        },
+        {
+          "name": "value",
+          "valueString": "Ab;自身抗体 DENV Ab DENV 抗体 DENV;地方性蔷薇疹热;登革热;登革病毒;黄病毒 任意型浓度(单位体积);任意浓度;单位体积的任意单位数;人工型浓度 传染毒;传染毒素;滤过性病原体;病毒类;过滤性病原体 微生物学;微生物学试验;微生物学试验（培养、DNA、抗原及抗体） 时刻;随机;随意;瞬间 登革热病毒 Ab"
+        },
+        {
+          "name": "language",
+          "valueCode": "zh-CN"
+        }
+      ]
+    },
+    {
+      "name": "used-supplement",
+      "valueCanonical": "https://terminology.dhp.uz/fhir/CodeSystem/loinc-supplement-uz|2.82"
+    }
+  ]
+}

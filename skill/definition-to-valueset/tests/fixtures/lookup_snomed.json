@@ -1,0 +1,674 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "name",
+      "valueString": "SNOMED CT International Edition"
+    },
+    {
+      "name": "code",
+      "valueCode": "386661006"
+    },
+    {
+      "name": "system",
+      "valueUri": "http://snomed.info/sct"
+    },
+    {
+      "name": "version",
+      "valueString": "http://snomed.info/sct/900000000000207008/version/20260701"
+    },
+    {
+      "name": "display",
+      "valueString": "Fever"
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "inactive"
+        },
+        {
+          "name": "value",
+          "valueBoolean": false
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "900000000000013009",
+            "display": "Synonym"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Fever"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "900000000000003001",
+            "display": "Fully specified name"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Fever (finding)"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "900000000000013009",
+            "display": "Synonym"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Pyrexial"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "900000000000013009",
+            "display": "Synonym"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Pyrexia"
+        }
+      ]
+    },
+    {
+      "name": "designation",
+      "part": [
+        {
+          "name": "language",
+          "valueCode": "en"
+        },
+        {
+          "name": "use",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "900000000000013009",
+            "display": "Synonym"
+          }
+        },
+        {
+          "name": "value",
+          "valueString": "Febrile"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "effectiveTime"
+        },
+        {
+          "name": "value",
+          "valueDateTime": "2003-01-31"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "parent"
+        },
+        {
+          "name": "value",
+          "valueCode": "50177009"
+        },
+        {
+          "name": "description",
+          "valueString": "Body temperature above reference range"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "135883003"
+        },
+        {
+          "name": "description",
+          "valueString": "Cough with fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "274640006"
+        },
+        {
+          "name": "description",
+          "valueString": "Fever with chills"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "304213008"
+        },
+        {
+          "name": "description",
+          "valueString": "Low grade pyrexia"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "365977007"
+        },
+        {
+          "name": "description",
+          "valueString": "Pattern of fever - finding"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "7520000"
+        },
+        {
+          "name": "description",
+          "valueString": "Pyrexia of unknown origin"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "9619006"
+        },
+        {
+          "name": "description",
+          "valueString": "Aseptic fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "409702008"
+        },
+        {
+          "name": "description",
+          "valueString": "Hyperpyrexia"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "95627000"
+        },
+        {
+          "name": "description",
+          "valueString": "Fever of newborn"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "186694006"
+        },
+        {
+          "name": "description",
+          "valueString": "Sweating fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "426000000"
+        },
+        {
+          "name": "description",
+          "valueString": "Fever greater than 100.4 Fahrenheit"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "449129007"
+        },
+        {
+          "name": "description",
+          "valueString": "Paraneoplastic fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "130091000119103"
+        },
+        {
+          "name": "description",
+          "valueString": "Postprocedural fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "704425001"
+        },
+        {
+          "name": "description",
+          "valueString": "Chronic fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "10151000132103"
+        },
+        {
+          "name": "description",
+          "valueString": "Viral fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "722892007"
+        },
+        {
+          "name": "description",
+          "valueString": "Fever due to infection"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "240822009"
+        },
+        {
+          "name": "description",
+          "valueString": "Bancroftian filarial fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "240827003"
+        },
+        {
+          "name": "description",
+          "valueString": "Malayan filarial fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "267340006"
+        },
+        {
+          "name": "description",
+          "valueString": "Maternal pyrexia in labor"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "119751000146104"
+        },
+        {
+          "name": "description",
+          "valueString": "Fever caused by SARS-CoV-2"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "1187615007"
+        },
+        {
+          "name": "description",
+          "valueString": "TAFRO syndrome"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "73301000"
+        },
+        {
+          "name": "description",
+          "valueString": "Febrile transfusion reaction"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "237348005"
+        },
+        {
+          "name": "description",
+          "valueString": "Puerperal pyrexia"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "14683004"
+        },
+        {
+          "name": "description",
+          "valueString": "Relapsing fever caused by Borrelia recurrentis"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "10301003"
+        },
+        {
+          "name": "description",
+          "valueString": "Tick-borne relapsing fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "123471000119103"
+        },
+        {
+          "name": "description",
+          "valueString": "Fever caused by vaccine"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "child"
+        },
+        {
+          "name": "value",
+          "valueCode": "1078287008"
+        },
+        {
+          "name": "description",
+          "valueString": "Recurrent fever"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "moduleId"
+        },
+        {
+          "name": "value",
+          "valueCode": "900000000000207008"
+        },
+        {
+          "name": "description",
+          "valueString": "SNOMED CT core"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "363714003"
+        },
+        {
+          "name": "value",
+          "valueCode": "386725007"
+        },
+        {
+          "name": "description",
+          "valueString": "Body temperature"
+        },
+        {
+          "name": "code-display",
+          "valueString": "Interprets"
+        }
+      ]
+    },
+    {
+      "name": "property",
+      "part": [
+        {
+          "name": "code",
+          "valueCode": "363713009"
+        },
+        {
+          "name": "value",
+          "valueCode": "281302008"
+        },
+        {
+          "name": "description",
+          "valueString": "Above reference range"
+        },
+        {
+          "name": "code-display",
+          "valueString": "Has interpretation"
+        }
+      ]
+    }
+  ]
+}

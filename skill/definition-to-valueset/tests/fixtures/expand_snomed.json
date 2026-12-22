@@ -1,0 +1,39 @@
+{
+  "resourceType": "ValueSet",
+  "url": "http://snomed.info/sct?fhir_vs",
+  "status": "active",
+  "date": "2026-12-16T11:14:00.484Z",
+  "name": "ALLSNOMEDCT",
+  "title": "SNOMED CT Reference Set (All of SNOMED CT)",
+  "expansion": {
+    "timestamp": "2026-12-16T11:14:00.485Z",
+    "identifier": "urn:uuid:b826efdc-0529-4802-b8d8-cb3961401f43",
+    "parameter": [
+      {
+        "name": "filter",
+        "valueString": "retro-orbital pain"
+      },
+      {
+        "name": "count",
+        "valueInteger": 5
+      },
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701"
+      }
+    ],
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-unclosed",
+        "valueBoolean": true
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1373822008",
+        "display": "Retro-orbital pain"
+      }
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "disease": "登革熱",
+  "source": {
+    "url": "https://www.cdc.gov.tw/File/Get/V2K1Jcudq7IWXrq_zUGYZQ",
+    "pdf_url": "https://www.cdc.gov.tw/Uploads/5b7ed2eb-2567-412c-b578-2af70db52cb8.pdf",
+    "pdf_hash": "2bce1b168a4c37249711b26b86fbe7ccb7d41e4fbbbff0b6deca00b01612bc02",
+    "last_pdf_update": "2026-05-15"
+  },
+  "status": "draft",
+  "conditions": {
+    "clinical": {
+      "section": "臨床條件",
+      "source_text": "突發發燒並伴隨下列任二（含）項以上症狀\n（一） 頭痛/後眼窩痛/肌肉痛/關節痛/骨頭痛\n（二） 出疹\n（三） 白血球減少（leukopenia）\n（四） 噁心/嘔吐\n（五） 血壓帶試驗陽性\n（六） 任一警示徵象\n警示徵象：1.腹部疼痛及壓痛\n2.持續性嘔吐\n3.臨床上體液蓄積（腹水、胸水...）\n4.黏膜出血\n5.嗜睡/躁動不安\n6.肝臟腫大超出肋骨下緣 2 公分\n7.血比容增加伴隨血小板急速下降",
+      "expr": {
+        "all": [
+          {
+            "valueset": "dengue-clinical-fever",
+            "label": "突發發燒",
+            "review": [
+              "R1"
+            ]
+          },
+          {
+            "atLeast": 2,
+            "label": "伴隨下列任二（含）項以上症狀",
+            "of": [
+              {
+                "valueset": "dengue-clinical-pain",
+                "label": "（一）頭痛/後眼窩痛/肌肉痛/關節痛/骨頭痛"
+              },
+              {
+                "valueset": "dengue-clinical-rash",
+                "label": "（二）出疹"
+              },
+              {
+                "valueset": "dengue-clinical-leukopenia",
+                "label": "（三）白血球減少",
+                "review": [
+                  "R2"
+                ]
+              },
+              {
+                "valueset": "dengue-clinical-nausea-vomiting",
+                "label": "（四）噁心/嘔吐"
+              },
+              {
+                "valueset": "dengue-clinical-tourniquet-positive",
+                "label": "（五）血壓帶試驗陽性"
+              },
+              {
+                "any": [
+                  {
+                    "valueset": "dengue-warning-abdominal-pain-tenderness",
+                    "label": "1.腹部疼痛及壓痛",
+                    "review": [
+                      "R3"
+                    ]
+                  },
+                  {
+                    "valueset": "dengue-warning-persistent-vomiting",
+                    "label": "2.持續性嘔吐"
+                  },
+                  {
+                    "valueset": "dengue-warning-fluid-accumulation",
+                    "label": "3.臨床上體液蓄積（腹水、胸水...）",
+                    "review": [
+                      "R4"
+                    ]
+                  },
+                  {
+                    "manual": "R5",
+                    "text": "4.黏膜出血"
+                  },
+                  {
+                    "valueset": "dengue-warning-lethargy-restlessness",
+                    "label": "5.嗜睡/躁動不安",
+                    "review": [
+                      "R6"
+                    ]
+                  },
+                  {
+                    "valueset": "dengue-warning-hepatomegaly",
+                    "label": "6.肝臟腫大超出肋骨下緣 2 公分",
+                    "constraint": {
+                      "type": "measurement",
+                      "text": "超出肋骨下緣 2 公分",
+                      "operator": ">",
+                      "value": 2,
+                      "unit": "cm"
+                    },
+                    "review": [
+                      "R7"
+                    ]
+                  },
+                  {
+                    "manual": "R8",
+                    "text": "7.血比容增加伴隨血小板急速下降"
+                  }
+                ],
+                "label": "（六）任一警示徵象"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "laboratory": {
+      "section": "檢驗條件",
+      "source_text": "符合下列檢驗結果之任一項者，定義為檢驗結果陽性：\n（一） 臨床檢體分離並鑑定出登革病毒。\n（二） 臨床檢體分子生物學核酸檢測陽性。\n（三） 血清學抗原（指登革病毒的非結構蛋白 non-structural protein\n1，簡稱 NS1）檢測陽性。\n（四） 急性期（或初次採檢）血清中，登革病毒特異性 IgM 或 IgG\n抗體為陽性者。\n（五） 成對血清（恢復期及急性期）中，登革病毒特異性 IgM 或 IgG\n抗體（二者任一）有陽轉或≧4 倍上升。",
+      "combine": "any",
+      "items": {
+        "1": {
+          "text": "（一） 臨床檢體分離並鑑定出登革病毒。",
+          "expr": {
+            "valueset": "dengue-lab-virus-culture",
+            "interpretation": {
+              "type": "organism-identified",
+              "text": "分離並鑑定出登革病毒",
+              "codings": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34348001",
+                  "display": "Dengue virus"
+                }
+              ],
+              "review": [
+                "R9"
+              ]
+            }
+          }
+        },
+        "2": {
+          "text": "（二） 臨床檢體分子生物學核酸檢測陽性。",
+          "expr": {
+            "valueset": "dengue-lab-rna",
+            "interpretation": {
+              "type": "positive",
+              "text": "檢測陽性",
+              "review": [
+                "R10"
+              ]
+            }
+          }
+        },
+        "3": {
+          "text": "（三） 血清學抗原（指登革病毒的非結構蛋白 non-structural protein\n1，簡稱 NS1）檢測陽性。",
+          "expr": {
+            "valueset": "dengue-lab-ns1-antigen",
+            "interpretation": {
+              "type": "positive",
+              "text": "檢測陽性"
+            }
+          }
+        },
+        "4": {
+          "text": "（四） 急性期（或初次採檢）血清中，登革病毒特異性 IgM 或 IgG\n抗體為陽性者。",
+          "expr": {
+            "any": [
+              {
+                "valueset": "dengue-lab-igm",
+                "interpretation": {
+                  "type": "positive",
+                  "specimen": "急性期（或初次採檢）血清",
+                  "text": "抗體為陽性"
+                }
+              },
+              {
+                "valueset": "dengue-lab-igg",
+                "interpretation": {
+                  "type": "positive",
+                  "specimen": "急性期（或初次採檢）血清",
+                  "text": "抗體為陽性"
+                }
+              }
+            ]
+          }
+        },
+        "5": {
+          "text": "（五） 成對血清（恢復期及急性期）中，登革病毒特異性 IgM 或 IgG\n抗體（二者任一）有陽轉或≧4 倍上升。",
+          "expr": {
+            "any": [
+              {
+                "valueset": "dengue-lab-igm",
+                "interpretation": {
+                  "type": "paired-sera",
+                  "specimen": "成對血清（恢復期及急性期）",
+                  "any": [
+                    {
+                      "type": "seroconversion",
+                      "text": "陽轉"
+                    },
+                    {
+                      "type": "fold-rise",
+                      "operator": ">=",
+                      "value": 4,
+                      "text": "≧4 倍上升"
+                    }
+                  ],
+                  "review": [
+                    "R11"
+                  ]
+                }
+              },
+              {
+                "valueset": "dengue-lab-igg",
+                "interpretation": {
+                  "type": "paired-sera",
+                  "specimen": "成對血清（恢復期及急性期）",
+                  "any": [
+                    {
+                      "type": "seroconversion",
+                      "text": "陽轉"
+                    },
+                    {
+                      "type": "fold-rise",
+                      "operator": ">=",
+                      "value": 4,
+                      "text": "≧4 倍上升"
+                    }
+                  ],
+                  "review": [
+                    "R11"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "epidemiological": {
+      "section": "流行病學條件",
+      "source_text": "具有下列任一個條件：\n（一） 住家或活動範圍附近有登革熱陽性病例。\n（二） 有登革熱流行地區相關旅遊史。",
+      "expr": {
+        "any": [
+          {
+            "manual": "R12",
+            "text": "（一） 住家或活動範圍附近有登革熱陽性病例。"
+          },
+          {
+            "manual": "R12",
+            "text": "（二） 有登革熱流行地區相關旅遊史。"
+          }
+        ]
+      }
+    }
+  },
+  "classification": {
+    "reporting": {
+      "text": "符合臨床條件。",
+      "expr": {
+        "ref": "conditions.clinical"
+      }
+    },
+    "suspected": {
+      "text": "符合臨床條件及流行病學條件。",
+      "expr": {
+        "all": [
+          {
+            "ref": "conditions.clinical"
+          },
+          {
+            "ref": "conditions.epidemiological"
+          }
+        ]
+      }
+    },
+    "probable": {
+      "text": "符合臨床條件及檢驗結果陽性定義之第四項。",
+      "expr": {
+        "all": [
+          {
+            "ref": "conditions.clinical"
+          },
+          {
+            "ref": "conditions.laboratory.items.4"
+          }
+        ]
+      }
+    },
+    "confirmed": {
+      "text": "符合以下二項條件任一者。\n1. 符合檢驗結果陽性定義之第一、二、五項之任一項者。\n2. 符合檢驗結果陽性定義之第三項（限流行區，或由疾病管\n制署或其認可實驗室執行者）。",
+      "expr": {
+        "any": [
+          {
+            "any": [
+              {
+                "ref": "conditions.laboratory.items.1"
+              },
+              {
+                "ref": "conditions.laboratory.items.2"
+              },
+              {
+                "ref": "conditions.laboratory.items.5"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "ref": "conditions.laboratory.items.3"
+              },
+              {
+                "manual": "R13",
+                "text": "限流行區，或由疾病管制署或其認可實驗室執行者"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
