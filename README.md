@@ -2,7 +2,7 @@
 
 每日自動整理臺灣衛生福利部疾病管制署（Taiwan CDC）公布的「法定傳染病病例定義」與「防治工作手冊」，結構化成資料檔，並發布成網站、RSS 與開放資料 API。
 
-**最後更新日期:** 2026-12-22 15:34
+**最後更新日期:** 2026-12-22 16:58
 
 * 🌐 **網站**：<https://drhao.github.io/notifiable_diseases/>（病例定義）、<https://drhao.github.io/notifiable_diseases/manuals.html>（防治工作手冊）
 * 📰 **RSS**：<https://drhao.github.io/notifiable_diseases/feed.xml>
@@ -21,6 +21,7 @@
 |---|---|
 | `diseases.json` | 完整病例定義，每種疾病一筆：各條件欄位、採檢表（`sampling_tables`）、原文（`content`）、來源 PDF 網址與更新日期 |
 | `disease_manuals.json` | 防治工作手冊 |
+| `travel_alerts.json` | 疾病管制署「國際旅遊疫情建議等級」，整理成各疾病、各地區的等級與起訖日期。`to` 是 `null` 表示仍有效 |
 | `metadata.json` / `status_report.md` | 最近一次更新的時間與各疾病的擷取狀態 |
 | `valuesets/` | 病例定義轉 FHIR ValueSet 的草稿（目前有登革熱），**尚待人工審核** |
 
@@ -42,7 +43,7 @@
 python package_skill.py case-screening
 ```
 
-會產出 `dist/case-screening.skill`，內附打包當下的定義資料快照。
+會產出 `dist/case-screening.skill`，內附打包當下的定義資料與旅遊警示快照。
 
 * **Claude（網頁版、桌面版）**：在設定的 Skills 頁面上傳 `dist/case-screening.skill`。
 * **Claude Code**：解壓縮到個人的 skills 目錄：
@@ -51,7 +52,7 @@ python package_skill.py case-screening
     unzip -o dist/case-screening.skill -d ~/.claude/skills/
     ```
 
-    在這個 repo 裡使用 Claude Code 時，skill 會直接讀 repo 的 `diseases.json`。
+    在這個 repo 裡使用 Claude Code 時，skill 會直接讀 repo 的 `diseases.json` 和 `travel_alerts.json`。
 
 ### 怎麼問
 
@@ -73,9 +74,18 @@ python package_skill.py case-screening
 
 Claude 不會輸出機率或排名。資料裡沒寫的事（旅遊史、檢驗結果等）一律標「資訊不足」，不會自行推測。
 
-### 定義資料從哪裡來
+### 「流行地區」怎麼判斷
 
-skill 依序使用：環境變數 `TCDC_DISEASES_JSON` 指定的檔案 → 所在 repo 的 `diseases.json` → 本 repo 線上最新版（快取一天）→ 打包時內附的快照。用到快照時，Claude 會提醒資料可能不是最新版。
+很多定義只寫「流行地區」而沒有指名。這時 skill 會查疾病管制署的[國際旅遊疫情建議等級](https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09)：
+
+* 旅遊期間有警示，或旅遊後 90 天內發布且現在仍有效（第一級到第三級都算），「流行地區」這一項標「符合」，並附等級與日期。
+* 不在名單上標「資訊不足」，不標「不符合」，因為沒有警示不代表當地沒有流行。
+* 警示只針對部分省份、病例卻只寫國家時，會提示要問去了哪一省。
+* 條文自己指定依據的（例如 SARS 要經 WHO 宣布），照條文，不用旅遊警示代替。
+
+### 資料從哪裡來
+
+skill 依序使用：環境變數 `TCDC_DISEASES_JSON`、`TCDC_TRAVEL_ALERTS_JSON` 指定的檔案 → 所在 repo 的 `diseases.json`、`travel_alerts.json` → 本 repo 線上最新版（快取一天）→ 打包時內附的快照。用到快照時，Claude 會提醒資料可能不是最新版。
 
 ### 不經 Claude，直接用腳本
 
@@ -83,6 +93,8 @@ skill 依序使用：環境變數 `TCDC_DISEASES_JSON` 指定的檔案 → 所�
 python skill/case-screening/scripts/lookup.py index                      # 列出全部疾病
 python skill/case-screening/scripts/lookup.py get 登革熱 MERS              # 取出條件原文（可用縮寫）
 python skill/case-screening/scripts/lookup.py get 登革熱 --sampling        # 連同採檢表
+python skill/case-screening/scripts/lookup.py travel MERS --area 新疆 --date 2026-12-10   # 旅遊地有沒有警示
+python skill/case-screening/scripts/lookup.py travel --area 印度          # 該地區所有疾病的警示
 python skill/case-screening/scripts/fhir_to_text.py skill/case-screening/examples/synthetic_case_01.json
 ```
 

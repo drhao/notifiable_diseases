@@ -138,3 +138,98 @@ def test_abbreviations_resolve_to_official_names(query, expected):
 
 def test_alias_whose_target_is_missing_falls_back_to_normal_search():
     assert [r["name"] for r in lookup.find(ALIAS_RECORDS[:1], "CJD")] == []
+
+
+# ---- travel alerts ----
+
+MERS = "中東呼吸症候群冠狀病毒感染症"
+TRAVEL_RECORDS = [
+    {"name": MERS, "流行病學條件": "發病前14日內，具有疫情流行地區之旅遊或居住史。"},
+    {"name": "鼠疫", "流行病學條件": "具有鼠疫流行地區之旅遊史"},
+    {"name": "霍亂", "流行病學條件": "曾經與確定病例具有密切接觸"},
+    {"name": "嚴重急性呼吸道症候群", "流行病學條件": "有 SARS 流行地區（經 WHO 宣布）之旅遊史"},
+]
+ALERTS = {
+    "source": "疾病管制署", "page": "https://example.test/alerts", "checked": "2026-12-22",
+    "levels": {"1": "第一級:注意(Watch)", "2": "第二級:警示(Alert)", "3": "第三級:警告(Warning)"},
+    "places": {
+        "CN": {"name": "中國大陸", "aliases": ["中國"]},
+        "CN-65": {"name": "新疆維吾爾自治區", "country": "CN", "aliases": ["新疆"]},
+        "CN-11": {"name": "北京市", "country": "CN", "aliases": ["北京"]},
+        "AE": {"name": "阿拉伯聯合大公國", "aliases": ["UAE"]},
+        "QA": {"name": "卡達", "aliases": ["Qatar"]},
+        "GE": {"name": "喬治亞共和國", "aliases": ["喬治亞"]},
+        "US": {"name": "美國", "aliases": []},
+        "US-GA": {"name": "喬治亞", "country": "US", "aliases": []},
+    },
+    "alerts": [
+        {"disease": MERS, "place": "CN-65", "level": 1, "from": "2026-12-19", "to": None},
+        {"disease": MERS, "place": "QA", "level": 2, "from": "2026-12-04", "to": None},
+        {"disease": MERS, "place": "AE", "level": 1, "from": "2015-09-30", "to": "2025-04-11"},
+        {"disease": "霍亂", "place": "US", "level": 1, "from": "2026-01-01", "to": None},
+        {"disease": "嚴重急性呼吸道症候群", "place": "QA", "level": 1, "from": "2026-01-01", "to": None},
+    ],
+}
+
+
+def travel(capsys, name=None, areas=(), dates=(), today="2026-12-22"):
+    code = lookup.cmd_travel(TRAVEL_RECORDS, "測試", ALERTS, "測試", name, list(areas), list(dates), today)
+    return code, capsys.readouterr().out
+
+
+@pytest.mark.parametrize("area,dates,expected", [
+    ("卡達", ["2026-12-10"], "旅遊期間在警示名單上：第二級"),
+    ("新疆", ["2026-12-10"], "旅遊時還沒有警示，之後才發布：第一級"),
+    ("中國新疆", [], "未提供旅遊日期"),
+    ("UAE", ["2025-04-01", "2025-04-20"], "旅遊期間在警示名單上：第一級"),   # lifted during the trip
+])
+def test_listed_places_meet_the_endemic_area_clause(capsys, area, dates, expected):
+    code, out = travel(capsys, "MERS", [area], dates)
+    assert code == 0 and expected in out
+    assert "「流行地區」：符合" in out
+    assert "發病前14日內" in out        # the rest of the clause is still shown
+
+
+@pytest.mark.parametrize("name,area,dates,expected", [
+    ("MERS", "中國", [], "要先確認去了哪裡：新疆維吾爾自治區"),        # only a region is listed
+    ("MERS", "北京", [], "不在警示名單上"),
+    ("MERS", "UAE", ["2026-12-10"], "旅遊時不在名單上。過去的紀錄"),
+    ("MERS", "新疆", ["2026-01-10"], "旅遊結束 90 天後才發布"),
+    ("鼠疫", "卡達", [], "不在警示名單上"),
+])
+def test_unlisted_is_never_reported_as_not_met(capsys, name, area, dates, expected):
+    _, out = travel(capsys, name, [area], dates)
+    assert expected in out
+    assert "資訊不足（不可標為不符合）" in out and "「流行地區」：符合" not in out
+
+
+def test_definitions_with_their_own_basis_or_no_such_clause_do_not_use_alerts(capsys):
+    _, out = travel(capsys, "SARS", ["卡達"])
+    assert "要另外查 WHO" in out and "「流行地區」：符合" not in out
+    _, out = travel(capsys, "霍亂", ["美國"])
+    assert "定義沒有這項條件" in out
+
+
+def test_unknown_place_is_not_reported_as_unlisted(capsys):
+    code, out = travel(capsys, "MERS", ["杜哈"])
+    assert code == 1 and "[無法辨識的地名]" in out and "不在警示名單上" not in out
+
+
+def test_taiwan_is_not_judged_by_travel_alerts(capsys):
+    _, out = travel(capsys, "MERS", ["臺灣"])
+    assert "旅遊警示只列國外地區" in out
+
+
+def test_same_name_places_are_all_shown(capsys):
+    _, out = travel(capsys, "MERS", ["喬治亞"])
+    assert "[同名地區]" in out and "美國 喬治亞" in out and "喬治亞共和國" in out
+
+
+def test_area_without_disease_lists_every_alert(capsys):
+    _, out = travel(capsys, None, ["卡達"])
+    assert f"- {MERS}：" in out and "- 嚴重急性呼吸道症候群：" in out and "霍亂" not in out
+
+
+def test_stale_alert_data_is_flagged(capsys):
+    _, out = travel(capsys, "MERS", ["卡達"], today="2027-01-10")
+    assert "19 天沒有更新" in out

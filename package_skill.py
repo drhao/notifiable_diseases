@@ -3,10 +3,10 @@
     python package_skill.py case-screening            -> dist/case-screening.skill
     python package_skill.py case-screening --out /tmp
 
-Why this exists: case-screening ships a snapshot of diseases.json so it still works offline.
-That snapshot duplicates committed data and goes stale, so it is never committed; it is
-added here, at packaging time, from the repo's current diseases.json. Tests and caches
-are left out of the package.
+Why this exists: case-screening ships a snapshot of diseases.json and travel_alerts.json so
+it still works offline. That snapshot duplicates committed data and goes stale, so it is
+never committed; it is added here, at packaging time, from the repo's current files. Tests
+and caches are left out of the package.
 """
 import argparse
 import datetime
@@ -16,8 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SKILL_DIR = ROOT / "skill"
-# Skills whose scripts fall back to a bundled data/diseases.json snapshot.
+# Skills whose scripts fall back to a bundled snapshot in data/.
 SNAPSHOT_SKILLS = {"case-screening"}
+SNAPSHOT_FILES = ["diseases.json", "travel_alerts.json"]
 EXCLUDED_PARTS = {"tests", "__pycache__", "data", ".pytest_cache"}
 EXCLUDED_NAMES = {".DS_Store"}
 
@@ -32,7 +33,7 @@ def skill_files(skill_path):
     return files
 
 
-def package(name, out_dir, data_path=ROOT / "diseases.json", today=None):
+def package(name, out_dir, data_dir=ROOT, today=None):
     """Write <out_dir>/<name>.skill and return its path."""
     skill_path = SKILL_DIR / name
     if not (skill_path / "SKILL.md").is_file():
@@ -46,7 +47,8 @@ def package(name, out_dir, data_path=ROOT / "diseases.json", today=None):
         if name in SNAPSHOT_SKILLS:
             today = today or datetime.datetime.now(
                 datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
-            z.write(data_path, f"{name}/data/diseases.json")
+            for f in SNAPSHOT_FILES:
+                z.write(Path(data_dir) / f, f"{name}/data/{f}")
             z.writestr(f"{name}/data/SNAPSHOT_DATE", today + "\n")
     return target
 
