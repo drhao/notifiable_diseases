@@ -2,7 +2,7 @@
  "source": "疾病管制署 國際旅遊疫情建議等級",
  "page": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09",
  "data_url": "https://www.cdc.gov.tw/CountryEpidLevel/ExportCSV?type=0&fileName=TCDCTravelAlertAll.csv",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "source_rows": 2592,
  "levels": {
   "1": "第一級:注意(Watch)",
