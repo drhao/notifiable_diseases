@@ -1,13 +1,13 @@
 # Scraper Status Report
-**Execution Time:** 2026-12-24 01:12
+**Execution Time:** 2026-12-25 00:58
 
 ## 📢 Latest PDF Updates
 *No updates detected in this run.*
 
 ## Summary
 - **Total Diseases Found:** 74
-- **Successfully Fetched & Parsed:** 72
-- **Failed:** 2
+- **Successfully Fetched & Parsed:** 74
+- **Failed:** 0
 
 ## Detailed Status
 | Disease | Status | Category | Issues |
@@ -57,10 +57,10 @@
 | 淋病 | ✅ Success | 第三類 | - |
 | 破傷風 | ✅ Success | 第三類 | - |
 | 新生兒破傷風 | ✅ Success | 第三類 | - |
-| 漢生病 | ❌ Fail | 第三類 | **Download/Extract Failed, kept previous record** |
+| 漢生病 | ✅ Success | 第三類 | - |
 | 急性病毒性肝炎未定型 | ✅ Success | 第三類 | - |
 | 新冠併發重症 | ✅ Success | 第四類 | - |
-| 李斯特菌症 | ❌ Fail | 第四類 | **Download/Extract Failed, kept previous record** |
+| 李斯特菌症 | ✅ Success | 第四類 | - |
 | 水痘併發症 | ✅ Success | 第四類 | - |
 | 恙蟲病 | ✅ Success | 第四類 | - |
 | 地方性斑疹傷寒 | ✅ Success | 第四類 | - |
