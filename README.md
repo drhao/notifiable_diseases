@@ -2,7 +2,7 @@
 
 每日自動整理臺灣衛生福利部疾病管制署（Taiwan CDC）公布的「法定傳染病病例定義」與「防治工作手冊」，結構化成資料檔，並發布成網站、RSS 與開放資料 API。
 
-**最後更新日期:** 2026-12-25 00:58
+**最後更新日期:** 2026-12-26 00:59
 
 * 🌐 **網站**：<https://drhao.github.io/notifiable_diseases/>（病例定義）、<https://drhao.github.io/notifiable_diseases/manuals.html>（防治工作手冊）
 * 📰 **RSS**：<https://drhao.github.io/notifiable_diseases/feed.xml>
