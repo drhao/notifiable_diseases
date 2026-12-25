@@ -1,0 +1,1 @@
+{"generated":"2026-12-25T17:02:13Z","counts":{"case_definitions":74,"manuals":69},"license":"Code: MIT. Data: Taiwan CDC (衛生福利部疾病管制署) public information.","source":"https://www.cdc.gov.tw","endpoints":{"case_definitions":"diseases.json","manuals":"manuals.json","summary":"summary.json"}}
