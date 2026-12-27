@@ -1,8 +1,9 @@
 # Scraper Status Report
-**Execution Time:** 2026-12-27 00:00
+**Execution Time:** 2026-12-28 00:46
 
 ## 📢 Latest PDF Updates
-*No updates detected in this run.*
+The following disease definitions were updated in this run:  
+- **Q熱**
 
 ## Summary
 - **Total Diseases Found:** 74
@@ -72,7 +73,7 @@
 | 布氏桿菌病 | ✅ Success | 第四類 | - |
 | 流感併發重症 | ✅ Success | 第四類 | - |
 | 侵襲性肺炎鏈球菌感染症 | ✅ Success | 第四類 | - |
-| Q熱 | ✅ Success | 第四類 | - |
+| Q熱 | ✅ 💡 Updated Success | 第四類 | - |
 | 類鼻疽 | ✅ Success | 第四類 | - |
 | 鉤端螺旋體病 | ✅ Success | 第四類 | - |
 | 兔熱病 | ✅ Success | 第四類 | - |
