@@ -2,15 +2,16 @@
 
 每日自動整理臺灣衛生福利部疾病管制署（Taiwan CDC）公布的「法定傳染病病例定義」與「防治工作手冊」，結構化成資料檔，並發布成網站、RSS 與開放資料 API。
 
-**最後更新日期:** 2026-12-28 00:46
+**最後更新日期:** 2026-12-28 09:56
 
-* 🌐 **網站**：<https://drhao.github.io/notifiable_diseases/>（病例定義）、<https://drhao.github.io/notifiable_diseases/manuals.html>（防治工作手冊）
+* 🌐 **網站**：<https://drhao.github.io/notifiable_diseases/>（病例定義）、<https://drhao.github.io/notifiable_diseases/manuals.html>（防治工作手冊）、<https://drhao.github.io/notifiable_diseases/updates.html>（更新紀錄）
 * 📰 **RSS**：<https://drhao.github.io/notifiable_diseases/feed.xml>
 
 ## 內容
 
 * **病例定義儀表板**：各法定傳染病的臨床條件、檢驗條件、流行病學條件、通報定義與疾病分類，附採檢表與原始 PDF 連結。30 天內有異動的疾病會標示「✨ 剛更新」，並標出刪除與新增的段落。
 * **防治工作手冊儀表板**：各疾病防治工作手冊的整理。
+* **更新紀錄**：疾管署每次修改病例定義，逐條列出原本和現在的條文（2026 年 3 月起）。日期是本站偵測到更新的日子，不是公告日。
 * **Claude skill**：把一筆病例交給 Claude，對照通報定義列出可能符合的法定傳染病（見〈[Claude skill：病例通報定義篩檢](#claude-skill病例通報定義篩檢)〉）。
 
 資料每天由排程自動更新；本 repo 只放整理後的成果，擷取與清理資料的程式不公開。
