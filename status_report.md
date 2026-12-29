@@ -1,13 +1,13 @@
 # Scraper Status Report
-**Execution Time:** 2026-12-29 04:30
+**Execution Time:** 2026-12-30 01:40
 
 ## 📢 Latest PDF Updates
 *No updates detected in this run.*
 
 ## Summary
 - **Total Diseases Found:** 74
-- **Successfully Fetched & Parsed:** 74
-- **Failed:** 0
+- **Successfully Fetched & Parsed:** 72
+- **Failed:** 2
 
 ## Detailed Status
 | Disease | Status | Category | Issues |
@@ -80,9 +80,9 @@
 | 新型A型流感 | ✅ Success | 第五類 | - |
 | 黃熱病 | ✅ Success | 第五類 | - |
 | 裂谷熱 | ✅ Success | 第五類 | - |
-| 中東呼吸症候群冠狀病毒感染症 | ✅ Success | 第五類 | - |
+| 中東呼吸症候群冠狀病毒感染症 | ❌ Fail | 第五類 | **No PDF Link, kept previous record** |
 | 拉薩熱 | ✅ Success | 第五類 | - |
 | 馬堡病毒出血熱 | ✅ Success | 第五類 | - |
 | 伊波拉病毒感染 | ✅ Success | 第五類 | - |
-| 立百病毒感染症 | ✅ Success | 第五類 | - |
+| 立百病毒感染症 | ❌ Fail | 第五類 | **No PDF Link, kept previous record** |
 | 球黴菌症 | ✅ Success | 其他 | - |
