@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="法定傳染病更新 RSS" href="feed.xml">
+<title>病例定義更新紀錄</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--soft:#666;--line:#e5e5e5;--head:#f9f9f9;--new:#ffedd5;--newink:#9a3412}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Noto Sans TC',sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:15px}
+/* Header: the same measures as the two dashboards, so switching pages does not jump. */
+body{padding:2rem}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1rem;line-height:normal;font-size:16px}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-top:1rem}
+.header-side{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+h1{font-size:1.25rem;font-weight:600}
+.stamp{font-size:.8rem;color:#666;margin-top:4px}
+.nav-btn{font-family:inherit;font-size:.85rem;font-weight:500;line-height:normal;padding:.5rem 1rem;background:#fff;color:#333;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;white-space:nowrap;text-decoration:none;transition:all .2s}
+.nav-btn:hover{border-color:#000;color:#000;background:#fafafa;transform:translateY(-1px)}
+.nav-btn.primary,.nav-btn[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+#q{padding:.5rem 1rem;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.9rem;width:240px}
+.filters{display:flex;gap:.5rem;align-items:center;overflow-x:auto;padding:1px 0 .5rem}
+.filters span{font-size:.8rem;color:#666;white-space:nowrap}
+/* The header spans the page like the dashboards'; the text keeps a readable width. */
+.lead,main,footer{max-width:1000px;margin-inline:auto}
+.lead{font-size:.9rem;color:var(--soft)}
+dialog{margin:auto;border:0;border-radius:12px;padding:2rem;width:min(600px,90vw);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 1rem;padding:0;border:0;font-size:1.25rem;color:var(--ink)}
+dialog p{margin-bottom:1rem;color:#444}
+:focus-visible{outline:2px solid #c2410c;outline-offset:2px}
+h2{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+article{display:grid;grid-template-columns:72px minmax(0,1fr);padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:150px}
+.when{font-weight:600;font-variant-numeric:tabular-nums;padding-top:3px}
+h3{font-size:19px;line-height:1.4;font-weight:600}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
+.en{font-size:14px;font-weight:400;color:var(--soft)}
+.meta,.same{font-size:13.5px;color:var(--soft)}.meta a{color:#1d4ed8}
+.tags{margin:8px 0 12px;font-size:13.5px}
+.tag{display:inline-block;border:1px solid #ccc;border-radius:4px;padding:0 7px;margin-right:6px}
+.tag.key{background:#111;color:#fff;border-color:#111}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px;margin-bottom:10px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+thead th{background:var(--head);font-weight:600;font-size:13px}
+thead th:first-child{width:132px}
+tbody th{font-weight:600}td{white-space:pre-line}
+small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+del{color:#737373;text-decoration:line-through;text-decoration-color:#a3a3a3}
+ins{background:var(--new);color:var(--newink);text-decoration:none;font-weight:500}
+i{font-style:normal;color:var(--soft)}
+.minor{padding:14px 0}.minor p{font-size:14px;color:#444}
+#none{padding:40px 0;color:var(--soft)}
+footer{margin-top:32px;font-size:13.5px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:768px){body{padding:1rem}h1{font-size:1.1rem}header{position:static}.header-top{flex-direction:column;align-items:flex-start;gap:.5rem}#q{width:100%}
+article{display:block;scroll-margin-top:16px}.when{padding:0 0 2px;font-size:14px;color:var(--soft)}
+thead{display:none}table,tbody,tr,tbody th,td{display:block}tr{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;overflow:hidden}
+tbody th{background:var(--head);border:0;padding:8px 12px}tbody th small{display:inline;margin-left:8px}td{border:0;border-top:1px solid var(--line)}
+td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--soft)}}
+</style></head><body>
+<header>
+<div class="header-top">
+<div><h1>病例定義更新紀錄 | Case Definition Updates</h1><div class="stamp">最後更新： 2027-01-03 00:45</div></div>
+<div class="header-side">
+<a href="index.html" class="nav-btn primary">← 回到病例定義 (Case Definitions)</a>
+<a href="manuals.html" class="nav-btn">防治工作手冊 (Manuals)</a>
+<button type="button" class="nav-btn" id="aboutBtn">關於 / About</button>
+<input type="search" id="q" placeholder="Search diseases..." aria-label="找疾病名稱">
+</div>
+</div>
+<div class="filters"><span>只看有改：</span><button type="button" class="nav-btn chip" data-f="通報定義" aria-pressed="false">通報定義</button><button type="button" class="nav-btn chip" data-f="疾病分類" aria-pressed="false">病例分類</button><button type="button" class="nav-btn chip" data-f="臨床條件" aria-pressed="false">臨床條件</button><button type="button" class="nav-btn chip" data-f="檢驗條件" aria-pressed="false">檢驗條件</button><button type="button" class="nav-btn chip" data-f="流行病學條件" aria-pressed="false">流行病學條件</button><button type="button" class="nav-btn chip" data-f="檢體採檢送驗事項" aria-pressed="false">採檢送驗</button></div>
+</header>
+<p class="lead">疾管署修改病例定義時，這裡會列出原本和現在的條文。日期是本站偵測到更新的日子，不是疾管署的公告日。</p>
+<dialog id="about">
+<h2>關於更新紀錄</h2>
+<p>每天檢查一次疾管署公布的法定傳染病病例定義，有修改就逐條列出原本和現在的寫法。<del>刪除線</del>是拿掉的字，<ins>底色</ins>是新加的字；整條改寫的不另外標示。</p>
+<p>內容由程式比對前後兩版 PDF 的文字產生，非疾病管制署官方網站。通報與診斷請以疾管署原文為準。</p>
+<form method="dialog"><button class="nav-btn">關閉</button></form>
+</dialog>
+<main><h2>2026 年 12 月</h2>
+<article id="2026-12-28-Q熱" data-search="q熱 qfever" data-sec="檢驗條件 疾病分類 檢體採檢送驗事項"><div class="when"><time datetime="2026-12-28">12/28</time></div>
+<div class="what"><h3><a href="#2026-12-28-Q熱">Q熱</a> <span class="en">Q fever</span></h3>
+<p class="meta">第四類　文件修訂日期：2019-03 → 2026-10　<a href="https://www.cdc.gov.tw/File/Get/QXWSu-Hmj1j6qEOGbRTvHQ">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">檢驗條件</span><span class="tag key">病例分類</span><span class="tag">採檢送驗</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">檢驗條件（二）</th><td data-l="原本">以間接免疫螢光抗體法（Indirect Immunofluorescene Assay，IFA）檢測<del>急性期（或初次採檢）血清，Phase II IgM 力價達1：80 以上，或</del>配對血清（急性期及恢復期）Phase II IgG <del>力價</del>達 4 倍以上<del>上升。</del></td><td data-l="現在">以間接免疫螢光抗體法（Indirect Immunofluorescen<ins>c</ins>e Assay ，IFA）檢測配對血清（急性期及恢復期）Phase II IgG <ins>抗體陽轉（1：80）或力價上升</ins>達 4 倍以上</td></tr>
+<tr><th scope="row">確定病例</th><td data-l="原本">符合間接免疫螢光抗體法（IFA）檢驗結果陽性定義。</td><td data-l="現在">急性 Q 熱病例符合臨床條件及檢驗條件</td></tr>
+<tr><th scope="row">採檢注意事項<small>第 4 點</small></th><td data-l="原本">Q 熱之檢驗以不做二採為原則，如有臨床上個別需要，請聯繫衛生福利部疾病管制署檢體單一窗口。</td><td data-l="現在">一採檢體分別進行PCR與IgM檢驗，若 IgM 檢驗結果陽性時，通知於發病日21日後進行二採血清。二採與一採配對血清同時進行 IgG 檢驗作判定。如有其他檢驗需要，請聯繫疾管署各區管制中心</td></tr>
+</tbody></table>
+<p class="same">沒有改：臨床條件、流行病學條件、通報定義</p></div></article>
+<article id="2026-12-17-新型A型流感" data-search="新型a型流感 novelinfluenzaavirusinfections 禽流感 h5n1 h7n9" data-sec="臨床條件 檢驗條件 流行病學條件 通報定義 疾病分類 檢體採檢送驗事項"><div class="when"><time datetime="2026-12-17">12/17</time></div>
+<div class="what"><h3><a href="#2026-12-17-新型A型流感">新型A型流感</a> <span class="en">Novel Influenza A Virus Infections</span></h3>
+<p class="meta">第五類　<a href="https://www.cdc.gov.tw/File/Get/hCAa0tnSGw3roerB7PTBSg">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">臨床條件</span><span class="tag">檢驗條件</span><span class="tag">流行病學條件</span><span class="tag key">通報定義</span><span class="tag key">病例分類</span><span class="tag">採檢送驗</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">臨床條件<small>刪除開頭文字</small></th><td data-l="原本">同時具有以下二項條件：</td><td data-l="現在"><i>（已刪除）</i></td></tr>
+<tr><th scope="row">檢驗條件<small>刪除開頭文字</small></th><td data-l="原本">具有下列任一個條件：</td><td data-l="現在"><i>（已刪除）</i></td></tr>
+<tr><th scope="row">流行病學條件<small>開頭文字</small></th><td data-l="原本">發病前 10 日內，<del>具有下列任一個條件：</del></td><td data-l="現在">發病前 10 日內，</td></tr>
+<tr><th scope="row">通報定義（一）</th><td data-l="原本">符合臨床條件及流行病學條件；</td><td data-l="現在">符合<ins>二項</ins>臨床條件及流行病學條件<ins>任一項</ins>；</td></tr>
+<tr><th scope="row">通報定義（三）</th><td data-l="原本">符合檢驗條件。</td><td data-l="現在">符合檢驗條件<ins>任一項</ins>。</td></tr>
+<tr><th scope="row">極可能病例</th><td data-l="原本">雖未經實驗室檢驗證實，但符合臨床條件，且於發病前 10 日內，曾經與出現症狀的確定病例有密切接觸者。</td><td data-l="現在">雖未經實驗室檢驗證實，但符合臨床條件<ins>任一項</ins>，且於發病前10 日內，曾經與出現症狀的確定病例有密切接觸者。</td></tr>
+<tr><th scope="row">採檢送驗</th><td data-l="原本"><i>（文件內附採檢表）</i></td><td data-l="現在"><i>採檢表有更動，請看疾管署原文</i></td></tr>
+</tbody></table>
+<p class="same"></p></div></article>
+<h2>2026 年 11 月</h2>
+<article class="minor" id="2026-11-24-馬堡病毒出血熱" data-search="馬堡病毒出血熱 marburgvirusdisease" data-sec=""><div class="when"><time datetime="2026-11-24">11/24</time></div><div class="what"><p><b>馬堡病毒出血熱</b>　定義內容沒有改。採檢手冊的連結更新。</p></div></article>
+<article class="minor" id="2026-11-07-兔熱病" data-search="兔熱病 tularemia" data-sec=""><div class="when"><time datetime="2026-11-07">11/07</time></div><div class="what"><p><b>兔熱病</b>　定義內容沒有改。文件補上修訂日期 2026-10-29。</p></div></article>
+<h2>2026 年 10 月</h2>
+<article id="2026-10-30-兔熱病" data-search="兔熱病 tularemia" data-sec="臨床條件 檢驗條件 流行病學條件 通報定義 檢體採檢送驗事項"><div class="when"><time datetime="2026-10-30">10/30</time></div>
+<div class="what"><h3><a href="#2026-10-30-兔熱病">兔熱病</a> <span class="en">Tularemia</span></h3>
+<p class="meta">第四類　<a href="https://www.cdc.gov.tw/File/Get/DbTsm4HgQ3qvALIsjKIuiw">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">臨床條件</span><span class="tag">檢驗條件</span><span class="tag">流行病學條件</span><span class="tag key">通報定義</span><span class="tag">採檢送驗</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">臨床條件<small>開頭文字</small></th><td data-l="原本">突然出現高燒、寒顫、頭痛、疲倦、肌肉痛、感染部位疼痛，並伴有盜汗。若不及時治療，疾病可遞延數月。病程期間常伴有淋巴結和肝脾腫大、食慾減退等現象。根據感染方式和部位，可分為：</td><td data-l="現在">出現發燒、寒顫、頭痛、疲倦、肌肉痛、感染部位疼痛等症狀，或出現以下任一型臨床表現：</td></tr>
+<tr><th scope="row">臨床條件（一）</th><td data-l="原本">潰瘍腺體型（ulceroglandular type）：
+伴隨局部性淋巴結腫大的皮膚潰瘍，此型最為常見，一般係由叮咬感染，佔發病總數的 75%至 85%。在病原入侵處會產生一小潰瘍，輕度疼痛，皮膚可見發炎、膿瘍性丘疹，之後潰瘍附近的腋下或腹股溝淋巴結腫大或壞死，50%經 1 至 2 個月後消退。偶而會有淋巴結破潰流膿、傷口經久不癒的病患。</td><td data-l="現在">潰瘍腺體型：伴隨局部淋巴結腫大的皮膚潰瘍。</td></tr>
+<tr><th scope="row">臨床條件（二）</th><td data-l="原本">腺體型（glandular type）：
+有一個或以上腫大疼痛的淋巴結，但無原發性皮膚潰瘍。</td><td data-l="現在">腺體型：局部淋巴結腫大，無潰瘍。</td></tr>
+<tr><th scope="row">臨床條件（三）</th><td data-l="原本">眼部及口咽型（oculoglandular type and oropharyngeal type）：
+發膿結膜炎，眼瞼有黃色的肉芽腫，並伴隨耳前淋巴腺炎；咽頭炎或扁桃腺炎並伴隨頸部淋巴腺炎；眼結膜及咽部潰瘍，頸或頜下淋巴結腫大或化膿，形成潰瘍，其膿液可培養出土倫病菌。</td><td data-l="現在">眼腺體型：伴隨耳前淋巴結腫大的結膜炎。</td></tr>
+<tr><th scope="row">臨床條件（四）</th><td data-l="原本">胃腸型（intestinal type）：
+係由攝食被污染的食物或水而感染，細菌經小腸黏膜侵入。除會發冷、發熱外，還會有腹痛、噁心、嘔吐、腹瀉、腸道膜淋巴結腫大等現象，偶有腹膜炎。</td><td data-l="現在">口咽型：口腔炎、咽炎或扁桃腺炎，伴隨頸部淋巴結腫大。</td></tr>
+<tr><th scope="row">臨床條件（五）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">肺炎型：原發性肺部疾病。</td></tr>
+<tr><th scope="row">臨床條件（六）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">類傷寒型：無局部症狀，以發燒為主要表現。</td></tr>
+<tr><th scope="row">臨床條件（五）<small>刪除</small></th><td data-l="原本">肋膜肺部型（pleuropulmonary type）：
+經血液感染，細菌侵入肺部及肋膜腔。病徵為咳嗽、少痰、胸骨壓痛。可能併發支氣管發炎、肺炎、肺囊腫、初級肺肋膜病變或胸膜炎等，肺門淋巴結異常腫大。</td><td data-l="現在"><i>（已刪除）</i></td></tr>
+<tr><th scope="row">臨床條件（六）<small>刪除</small></th><td data-l="原本">類傷寒型（typhoidal type）：
+臨床表現似傷寒，肝脾腫大，血液培養陽性，病情較重，致死率高；符合上述臨床症狀，且有節肢動物叮咬、與感染病原哺乳類宿主之接觸史、或接觸可能受污染的水等暴露史。</td><td data-l="現在"><i>（已刪除）</i></td></tr>
+<tr><th scope="row">檢驗條件（一）</th><td data-l="原本">臨床檢體（皮膚病灶、胃抽出液、淋巴結抽出液或切片、鼻咽沖洗液或痰）分離並鑑定出土拉倫法氏菌（Francisella tularensis）。</td><td data-l="現在">臨床檢體分子生物學核酸檢測陽性。</td></tr>
+<tr><th scope="row">檢驗條件（三）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">臨床檢體中分離並鑑定出土拉 倫法氏菌（F. tularensis subsp. tularensis 、 F. tularensis subsp holarctica 、 F. tularensis subsp. mediasiatica及 F. tularensis subsp. novicida）。</td></tr>
+<tr><th scope="row">流行病學條件（一）</th><td data-l="原本">遭帶病原之<del>壁蝨</del>、鹿蠅等吸血性節肢動物叮咬。</td><td data-l="現在">遭帶病原之<ins>蜱</ins>、鹿蠅等吸血性節肢動物叮咬。</td></tr>
+<tr><th scope="row">通報定義<small>新增開頭文字</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">具有下列任一個條件：</td></tr>
+<tr><th scope="row">通報定義（二）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">符合檢驗條件。</td></tr>
+<tr><th scope="row">採檢送驗</th><td data-l="原本"><i>（文件內附採檢表）</i></td><td data-l="現在">請參閱「傳染病檢體採檢送驗手冊」。</td></tr>
+</tbody></table>
+<p class="same">沒有改：病例分類</p></div></article>
+<h2>2026 年 9 月</h2>
+<article class="minor" id="2026-09-30-阿米巴性痢疾" data-search="阿米巴性痢疾 amebiasis" data-sec=""><div class="when"><time datetime="2026-09-30">09/30</time></div><div class="what"><p><b>阿米巴性痢疾</b>　定義內容沒有改。文件補上修訂日期 2025-11。</p></div></article>
+<h2>2026 年 8 月</h2>
+<article id="2026-08-21-中東呼吸症候群冠狀病毒感染症" data-search="中東呼吸症候群冠狀病毒感染症 middleeastrespiratorysyndromecoronavirusinfection mers mers-cov" data-sec="檢驗條件 流行病學條件"><div class="when"><time datetime="2026-08-21">08/21</time></div>
+<div class="what"><h3><a href="#2026-08-21-中東呼吸症候群冠狀病毒感染症">中東呼吸症候群冠狀病毒感染症</a> <span class="en">Middle East Respiratory Syndrome Coronavirus Infection</span></h3>
+<p class="meta">第五類　<a href="https://www.cdc.gov.tw/File/Get/mkaU2C5_E9yNMhCbEnr8Sw">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">檢驗條件</span><span class="tag">流行病學條件</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">檢驗條件（一）</th><td data-l="原本">臨床檢體（如咽喉擦拭液、痰液或下呼吸道抽取液、血液等）分離並鑑定出中東呼吸症候群冠狀病毒。</td><td data-l="現在">臨床檢體（如咽喉擦拭液、痰液或下呼吸道抽取液、血液 等）分離並鑑定出中東呼吸症候群冠狀病毒<ins>（MERS-CoV）</ins>。</td></tr>
+<tr><th scope="row">流行病學條件（二）</th><td data-l="原本">具有中東呼吸症候群冠狀病毒疫情流行地區之旅遊或居住史。</td><td data-l="現在">具有中東呼吸症候群冠狀病毒<ins>感染症</ins>疫情流行地區之旅遊或居住史。</td></tr>
+</tbody></table>
+<p class="same">沒有改：臨床條件、通報定義、病例分類　另外：採檢手冊的連結更新</p></div></article>
+<article class="minor" id="2026-08-04-布氏桿菌病" data-search="布氏桿菌病 brucellosis" data-sec=""><div class="when"><time datetime="2026-08-04">08/04</time></div><div class="what"><p><b>布氏桿菌病</b>　定義內容沒有改。文件補上修訂日期 2026-08-07。</p></div></article>
+<article id="2026-08-03-布氏桿菌病" data-search="布氏桿菌病 brucellosis" data-sec="臨床條件 檢驗條件 流行病學條件 通報定義 疾病分類 檢體採檢送驗事項"><div class="when"><time datetime="2026-08-03">08/03</time></div>
+<div class="what"><h3><a href="#2026-08-03-布氏桿菌病">布氏桿菌病</a> <span class="en">Brucellosis</span></h3>
+<p class="meta">第四類　<a href="https://www.cdc.gov.tw/File/Get/cL2GWwD32P1OEKn8mFuO8Q">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">臨床條件</span><span class="tag">檢驗條件</span><span class="tag">流行病學條件</span><span class="tag key">通報定義</span><span class="tag key">病例分類</span><span class="tag">採檢送驗</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">臨床條件</th><td data-l="原本">發燒且出現以下<del>任ㄧ</del>臨床表現，包括：盜汗、頭痛、關節痛、肌肉<del>酸</del>痛、體重減輕、食慾不振、倦怠無力、<del>憂鬱</del>、腦膜炎、心內膜炎、肝臟或脾臟腫大、睪丸炎或<del>卵巢炎</del>。</td><td data-l="現在">發燒且出現以下<ins>至少二項</ins>臨床表現，包括：<ins>夜間</ins>盜汗、頭痛、關節痛、肌肉<ins>痠</ins>痛、體重減輕、食慾不振、倦怠無力、<ins>膿瘍</ins>、腦膜炎、<ins>腦炎或其他神經症狀、關節炎、脊椎炎、椎間盤炎或骨髓炎、局部器官侵犯（包含但不限於：</ins>心內膜炎、肝臟或脾臟腫大、睪丸炎或<ins>附睪炎）</ins>。</td></tr>
+<tr><th scope="row">檢驗條件<small>開頭文字</small></th><td data-l="原本">符合下列檢驗結果之任<del>ㄧ項者，定義為檢驗結果陽性</del>：</td><td data-l="現在">符合下列檢驗結果之任<ins>一項者</ins>：</td></tr>
+<tr><th scope="row">檢驗條件（一）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">臨床檢體分離並鑑定出 Brucellosis–causing Brucella species（BBS），例如： B. abortus， B. melitensis， B. suis， B. canis， B. neotomae。</td></tr>
+<tr><th scope="row">檢驗條件（二）<small>原為（一）</small></th><td data-l="原本">臨床檢體分離<del>並鑑定出布氏桿菌屬（</del>Brucella sp<del>p.）</del>。</td><td data-l="現在">臨床檢體分離<ins>出</ins> Brucella sp<ins>ecies</ins>。</td></tr>
+<tr><th scope="row">檢驗條件（三）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">間隔 2 週（含）以上成對血清（恢復期/急性期）抗體效價上升四倍以上。</td></tr>
+<tr><th scope="row">檢驗條件（二）<small>刪除</small></th><td data-l="原本">急性期或恢復期血清學抗體檢測陽性。</td><td data-l="現在"><i>（已刪除）</i></td></tr>
+<tr><th scope="row">流行病學條件（一）</th><td data-l="原本">有布氏桿菌相關流行地區旅遊史，且曾食用未經消毒或消毒不完<del>全</del>之動物製品（尤其乳製品）。</td><td data-l="現在">有布氏桿菌相關流行地區旅遊史，且曾食用未經消毒或消毒不完<ins>成</ins>之動物製品（尤其乳製品）。</td></tr>
+<tr><th scope="row">流行病學條件（二）</th><td data-l="原本"><del>曾接觸疑似受</del>布氏桿菌<del>感染</del>之動物。</td><td data-l="現在"><ins>直接接觸確診或疑似</ins>布氏桿菌<ins>病</ins>之動物<ins>（含體液或氣膠暴露）</ins>。</td></tr>
+<tr><th scope="row">流行病學條件（三）</th><td data-l="原本"><del>進行</del>布氏桿菌<del>或</del>檢體實驗室操作。</td><td data-l="現在"><ins>因針扎或黏膜暴觸</ins>布氏桿菌<ins>疫苗或進行 BBS</ins> 檢體實驗室操作。</td></tr>
+<tr><th scope="row">流行病學條件（四）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">接觸人類確診病例之體液或組織。</td></tr>
+<tr><th scope="row">流行病學條件（五）<small>新增</small></th><td data-l="原本"><i>（沒有這項）</i></td><td data-l="現在">與人類布氏桿菌病確診病例有共同暴露史，如：共同飲用未殺菌的乳製品、食用或處理未熟肉、宰殺或處理疑似布氏桿菌病之動物屍體或組織。</td></tr>
+<tr><th scope="row">通報定義（二）</th><td data-l="原本"><del>經醫院自行檢驗，</del>符合檢驗條件。</td><td data-l="現在">符合檢驗條件。</td></tr>
+<tr><th scope="row">極可能病例</th><td data-l="原本"><del>雖未經實驗室證實，但</del>符合臨床條件及<del>流行病學條件</del>。</td><td data-l="現在">符合臨床條件及<ins>檢驗條件（三）</ins>。</td></tr>
+<tr><th scope="row">確定病例</th><td data-l="原本">符合<del>臨床條件及</del>檢驗條件。</td><td data-l="現在">符合檢驗條件<ins>（一）</ins>。</td></tr>
+<tr><th scope="row">採檢送驗</th><td data-l="原本"><i>（文件內附採檢表）</i></td><td data-l="現在">請參閱「傳染病檢體採檢送驗手冊」。</td></tr>
+</tbody></table>
+<p class="same"></p></div></article>
+<h2>2026 年 7 月</h2>
+<article id="2026-07-02-侵襲性b型嗜血桿菌感染症" data-search="侵襲性b型嗜血桿菌感染症 invasivehaemophilusinfluenzaetypebinfection hib" data-sec="檢體採檢送驗事項"><div class="when"><time datetime="2026-07-02">07/02</time></div>
+<div class="what"><h3><a href="#2026-07-02-侵襲性b型嗜血桿菌感染症">侵襲性b型嗜血桿菌感染症</a> <span class="en">Invasive Haemophilus influenzae Type b Infection</span></h3>
+<p class="meta">第三類　<a href="https://www.cdc.gov.tw/File/Get/8epLe6oMGwdEeuubSikeIQ">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">採檢送驗</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">採檢送驗</th><td data-l="原本"><i>（文件內附採檢表）</i></td><td data-l="現在"><i>採檢表有更動，請看疾管署原文</i></td></tr>
+</tbody></table>
+<p class="same">沒有改：臨床條件、檢驗條件、流行病學條件、通報定義、病例分類</p></div></article>
+<article id="2026-07-01-伊波拉病毒感染" data-search="伊波拉病毒感染 eboladisease" data-sec="檢體採檢送驗事項"><div class="when"><time datetime="2026-07-01">07/01</time></div>
+<div class="what"><h3><a href="#2026-07-01-伊波拉病毒感染">伊波拉病毒感染</a> <span class="en">Ebola Disease</span></h3>
+<p class="meta">第五類　<a href="https://www.cdc.gov.tw/File/Get/8v2vvl2I9TvVftJmRV_D1w">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">採檢送驗</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">採檢送驗</th><td data-l="原本">請參閱「傳染病檢體採檢手冊」（https://gov.tw/pK8）</td><td data-l="現在"><i>（文件內附採檢表）</i></td></tr>
+</tbody></table>
+<p class="same">沒有改：臨床條件、檢驗條件、流行病學條件、通報定義、病例分類</p></div></article>
+<h2>2026 年 5 月</h2>
+<article id="2026-05-18-先天性梅毒" data-search="先天性梅毒 congenitalsyphilis" data-sec="檢驗條件"><div class="when"><time datetime="2026-05-18">05/18</time></div>
+<div class="what"><h3><a href="#2026-05-18-先天性梅毒">先天性梅毒</a> <span class="en">Congenital Syphilis</span></h3>
+<p class="meta">第三類　<a href="https://www.cdc.gov.tw/File/Get/6trUFXXIwJPWzwTiwvPQ6w">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">檢驗條件</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">檢驗條件註1</th><td data-l="原本">特異性梅毒螺旋體試驗（treponemal test）：梅毒螺旋體血液凝集試驗（TPHA）、梅毒螺旋體粒子凝集試驗（TPPA）、梅毒抗體間接螢光染色法（FTA-abs）、梅毒螺旋體乳膠凝集試驗（TPLA）、梅毒螺旋體酵素免疫分析法（EIA）或梅毒螺旋體化學冷光免疫分析法（CIA<del>）</del>。</td><td data-l="現在">特異性梅毒螺旋體試驗（treponemal test）：梅毒螺旋體血液凝集試驗（TPHA）、梅毒螺旋體粒子凝集試驗（TPPA）、梅毒抗體間接螢光染色法（FTA-abs）、梅毒螺旋體乳膠凝集試驗（TPLA）、梅毒螺旋體酵素免疫分析法（EIA）或梅毒螺旋體化學冷光免疫分析法（CIA<ins>/CLIA/CMIA）、梅毒螺旋體電化學發光免疫分析法（ECLIA）等</ins>。</td></tr>
+<tr><th scope="row">檢驗條件註3</th><td data-l="原本">特異性梅毒螺旋體IgM試驗（treponemal-specific IgM）：梅毒螺旋體IgM酵素免疫分析法（IgM EIA）或梅毒IgM抗體間接螢光染色法（<del>IgM</del> FTA-abs）。</td><td data-l="現在">特異性梅毒螺旋體 IgM 試驗（treponemal-specific IgM）：梅毒螺旋體 IgM酵素免疫分析法（IgM EIA）或梅毒 IgM 抗體間接螢光染色法（FTA-abs <ins>IgM</ins>）。</td></tr>
+</tbody></table>
+<p class="same">沒有改：臨床條件、流行病學條件、通報定義、病例分類</p></div></article>
+<h2>2026 年 3 月</h2>
+<article id="2026-03-01-流行性腮腺炎" data-search="流行性腮腺炎 mumps" data-sec="檢驗條件"><div class="when"><time datetime="2026-03-01">03/01</time></div>
+<div class="what"><h3><a href="#2026-03-01-流行性腮腺炎">流行性腮腺炎</a> <span class="en">Mumps</span></h3>
+<p class="meta">第三類　<a href="https://www.cdc.gov.tw/File/Get/qqTVMcHwb2yZvb_6xrPUCg">疾管署原文 PDF</a></p>
+<p class="tags">有改：<span class="tag">檢驗條件</span></p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">原本</th><th scope="col">現在</th></tr></thead><tbody>
+<tr><th scope="row">檢驗條件（一）</th><td data-l="原本">臨床檢體分離並鑑定出腮腺炎病毒（Mumps virus）。</td><td data-l="現在">臨床檢體<ins>（頰腔擦拭液）</ins>分離並鑑定出腮腺炎病毒（Mumps virus）。</td></tr>
+</tbody></table>
+<p class="same">沒有改：臨床條件、流行病學條件、通報定義、病例分類、採檢送驗</p></div></article>
+<p id="none" hidden>沒有符合的更新。</p></main>
+<footer>內容由程式比對前後兩版 PDF 的文字產生，非疾病管制署官方網站。通報與診斷請以疾管署原文為準。</footer>
+<script>
+const q=document.getElementById('q'),chips=[...document.querySelectorAll('.chip')],arts=[...document.querySelectorAll('article')];
+function run(){const f=chips.find(c=>c.getAttribute('aria-pressed')==='true')?.dataset.f,s=q.value.replace(/\s/g,'').toLowerCase();let n=0;
+arts.forEach(a=>{const ok=(!f||a.dataset.sec.split(' ').includes(f))&&a.dataset.search.includes(s);a.hidden=!ok;n+=ok});
+document.querySelectorAll('main h2').forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&e.tagName==='ARTICLE'){any=any||!e.hidden;e=e.nextElementSibling}h.hidden=!any});
+document.getElementById('none').hidden=n>0}
+q.addEventListener('input',run);
+document.getElementById('aboutBtn').addEventListener('click',()=>document.getElementById('about').showModal());
+chips.forEach(c=>c.addEventListener('click',()=>{const on=c.getAttribute('aria-pressed')==='true';chips.forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed',String(!on));run()}));
+</script></body></html>
